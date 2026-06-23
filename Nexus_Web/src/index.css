@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0C1820;
+  --color-obsidian-mid: #122130;
+  --color-obsidian-light: #1A3045;
+  --color-pacific-teal: #215C6B;
+  --color-teal-bright: #2E7A8C;
+  --color-lotus-gold: #E8B86D;
+  --color-gold-dim: rgba(232,184,109,0.15);
+  --color-washi-white: #F4F1EC;
+  --color-washi-mid: #EBE6DE;
+  
+  --color-forest: #0D3B2E;
+  --color-forest-mid: #134D3C;
+  --color-forest-light: #1C6B53;
+  --color-meridian-green: #1A7A5E;
+  --color-leaf-signal: #52C9A0;
+  --color-leaf-dim: rgba(82,201,160,0.15);
+  --color-mist-white: #F2F9F6;
+  --color-mist-mid: #E6F5EF;
+
+  --color-hybrid-bg: #0A1A16;
+  --color-hybrid-surface: #0F2820;
+
+  --color-page-bg: #05080C;
+  --color-page-text: #F4F1EC;
+  --color-page-muted: rgba(244,241,236,0.4);
+  --color-page-border: rgba(255,255,255,0.06);
+
+  --font-display: "Bebas Neue", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --font-mono: "DM Mono", monospace;
+  --font-subheading: "Syne", sans-serif;
+  --font-vip: "Cormorant Garamond", serif;
+}
+
+@layer base {
+  :root {
+    --obsidian: #0C1820;
+    --obsidian-mid: #122130;
+    --obsidian-light: #1A3045;
+    --pacific-teal: #215C6B;
+    --teal-bright: #2E7A8C;
+    --lotus-gold: #E8B86D;
+    --gold-dim: rgba(232,184,109,0.15);
+    --washi-white: #F4F1EC;
+    --washi-mid: #EBE6DE;
+  
+    --forest: #0D3B2E;
+    --forest-mid: #134D3C;
+    --forest-light: #1C6B53;
+    --meridian-green: #1A7A5E;
+    --leaf-signal: #52C9A0;
+    --leaf-dim: rgba(82,201,160,0.15);
+    --mist-white: #F2F9F6;
+    --mist-mid: #E6F5EF;
+
+    --hybrid-bg: #0A1A16;
+    --hybrid-surface: #0F2820;
+
+    --page-bg: #05080C;
+    --page-text: #F4F1EC;
+    --page-muted: rgba(244,241,236,0.4);
+    --page-border: rgba(255,255,255,0.06);
+  }
+
+  body {
+    background-color: var(--page-bg);
+    color: var(--page-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  html.light {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  html.light img,
+  html.light canvas,
+  html.light video {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+  }
+  
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .text-gradient-vip {
+    background: linear-gradient(90deg, #E8B86D, #FFF2D7, #C89A4E);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.7s ease forwards;
+}
+
+/* Lenis smooth scrolling reset */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}

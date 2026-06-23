@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS — Obsidian Pacific × Emerald Meridian · Master Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ═══════════════════════════════════════════════════
+   COMBINED PALETTE — OBSIDIAN PACIFIC × EMERALD MERIDIAN
+   ═══════════════════════════════════════════════════ */
+:root {
+  /* Obsidian Pacific */
+  --op-obsidian:    #0C1820;
+  --op-mid:         #122130;
+  --op-light:       #1A3045;
+  --op-teal:        #215C6B;
+  --op-teal-bright: #2E7A8C;
+  --op-gold:        #E8B86D;
+  --op-gold-dim:    rgba(232,184,109,0.15);
+  --op-washi:       #F4F1EC;
+  --op-washi-mid:   #EBE6DE;
+
+  /* Emerald Meridian */
+  --em-forest:      #0D3B2E;
+  --em-forest-mid:  #134D3C;
+  --em-forest-lt:   #1C6B53;
+  --em-meridian:    #1A7A5E;
+  --em-leaf:        #52C9A0;
+  --em-leaf-dim:    rgba(82,201,160,0.15);
+  --em-mist:        #F2F9F6;
+  --em-mist-mid:    #E6F5EF;
+
+  /* Combined Hybrid Tokens */
+  --hybrid-bg:      #0A1A16;
+  --hybrid-surface: #0F2820;
+  --hybrid-teal:    #215C6B;
+  --hybrid-green:   #1A7A5E;
+  --hybrid-gold:    #E8B86D;
+  --hybrid-leaf:    #52C9A0;
+  --hybrid-warm:    #F4F1EC;
+  --hybrid-cool:    #F2F9F6;
+
+  /* Page shell */
+  --page-bg:    #05080C;
+  --page-text:  #F4F1EC;
+  --page-muted: rgba(244,241,236,0.4);
+  --page-border: rgba(255,255,255,0.06);
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--page-text);
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════════════════
+   MASTER HEADER
+   ═══════════════════════════════════════════════════ */
+.master-header {
+  padding: 72px 60px 60px;
+  border-bottom: 1px solid var(--page-border);
+  position: relative;
+  overflow: hidden;
+}
+.master-header::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -80px;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,184,109,0.05) 0%, rgba(82,201,160,0.03) 40%, transparent 65%);
+  pointer-events: none;
+}
+.master-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 60px; right: 60px; height: 1px;
+  background: linear-gradient(90deg, var(--op-gold) 0%, var(--em-leaf) 50%, transparent 100%);
+  opacity: 0.25;
+}
+.header-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--op-gold);
+  opacity: 0.7;
+  margin-bottom: 16px;
+  font-family: 'DM Mono', monospace;
+}
+.master-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 9vw, 110px);
+  line-height: 0.90;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+.master-title .gold { color: var(--op-gold); }
+.master-title .leaf { color: var(--em-leaf); }
+.master-subtitle {
+  margin-top: 22px;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--page-muted);
+  max-width: 640px;
+  font-weight: 300;
+}
+
+/* ── Palette strip ── */
+.palette-strip {
+  display: flex;
+  gap: 8px;
+  margin-top: 32px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ps { width: 34px; height: 34px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.1); flex-shrink: 0; transition: transform 0.2s; }
+.ps:hover { transform: scale(1.15); }
+.ps-divider { width: 1px; height: 34px; background: rgba(255,255,255,0.12); margin: 0 6px; }
+.ps-label { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--page-muted); font-family: 'DM Mono', monospace; }
+
+/* ── Theme nav ── */
+.theme-nav {
+  display: flex;
+  gap: 6px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+.theme-btn {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border-radius: 4px;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Mono', monospace;
+  background: transparent;
+}
+
+/* ═══════════════════════════════════════════════════
+   SECTION CHROME
+   ═══════════════════════════════════════════════════ */
+.theme-section {
+  border-bottom: 1px solid var(--page-border);
+  padding: 72px 60px;
+  position: relative;
+}
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 52px;
+}
+.section-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  opacity: 0.12;
+}
+.section-info { flex: 1; }
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.section-tag {
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--page-muted);
+  font-family: 'DM Mono', monospace;
+}
+.section-badge {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 3px;
+  border: 1px solid;
+  font-family: 'DM Mono', monospace;
+  white-space: nowrap;
+}
+
+/* ── Screen grid ── */
+.screen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.screen-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.screen-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+  position: relative;
+}
+.screen-tag {
+  position: absolute;
+  top: 0; left: 0;
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  color: rgba(255,255,255,0.45);
+  z-index: 10;
+  border-bottom-right-radius: 6px;
+}
+
+/* ── Browser bar ── */
+.browser-bar {
+  height: 28px;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 5px;
+  border-bottom: 1px solid #ddd;
+  flex-shrink: 0;
+}
+.bdot { width: 7px; height: 7px; border-radius: 50%; }
+.burl {
+  flex: 1; height: 16px;
+  background: #e2e2e2; border-radius: 3px;
+  margin: 0 8px;
+  font-size: 8px; color: #999;
+  display: flex; align-items: center; padding: 0 8px;
+  font-family: 'DM Mono', monospace;
+}
+.browser-bar.dark-bar { background: #1a1a1a; border-bottom: 1px solid #111; }
+.browser-bar.dark-bar .burl { background: #0d0d0d; color: #555; }
+
+/* ═══════════════════════════════════════════════════
+   ANALYSIS SECTION
+   ═══════════════════════════════════════════════════ */
+.analysis-section {
+  padding: 72px 60px;
+  background: linear-gradient(180deg, rgba(12,24,32,0.8) 0%, rgba(13,59,46,0.4) 100%);
+  border-bottom: 1px solid var(--page-border);
+}
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 36px;
+}
+.analysis-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 24px;
+}
+.analysis-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.analysis-card p {
+  font-size: 11px;
+  line-height: 1.9;
+  color: rgba(244,241,236,0.5);
+  font-weight: 300;
+}
+.analysis-card p strong { color: rgba(244,241,236,0.8); font-weight: 500; }
+
+/* ═══════════════════════════════════════════════════
+   FADE ANIMATIONS
+   ═══════════════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.theme-section {
+  animation: fadeUp 0.7s ease both;
+}
+.theme-section:nth-child(1) { animation-delay: 0.05s }
+.theme-section:nth-child(2) { animation-delay: 0.10s }
+.theme-section:nth-child(3) { animation-delay: 0.15s }
+.theme-section:nth-child(4) { animation-delay: 0.20s }
+.theme-section:nth-child(5) { animation-delay: 0.25s }
+
+@media (max-width: 1100px) {
+  .master-header, .theme-section, .analysis-section { padding-left: 28px; padding-right: 28px; }
+  .screen-grid { grid-template-columns: 1fr 1fr; }
+  .analysis-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .screen-grid, .screen-grid-2 { grid-template-columns: 1fr; }
+  .analysis-grid { grid-template-columns: 1fr; }
+  .master-title { font-size: 56px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+  MASTER HEADER
+════════════════════════════════════════════════════ -->
+<div class="master-header">
+  <div class="header-eyebrow">Nexus B2B Trade Platform · Master Design System · 2026 · Obsidian Pacific × Emerald Meridian</div>
+  <div class="master-title">
+    NEXUS<br>
+    <span class="gold">DESIGN</span> <span class="leaf">SYSTEM</span>
+  </div>
+  <p class="master-subtitle">
+    A complete multi-theme UI library built on the combined power of <strong>Obsidian Pacific</strong> (Obsidian Deep · Pacific Teal · Lotus Gold · Washi White) and <strong>Emerald Meridian</strong> (Forest Protocol · Meridian Green · Leaf Signal · Mist White). Three website themes · Three app themes · Standard vs VIP membership experience — nine screens total.
+  </p>
+
+  <div class="palette-strip">
+    <span class="ps-label">Obsidian Pacific →</span>
+    <div class="ps" style="background:#0C1820" title="#0C1820 Obsidian Deep"></div>
+    <div class="ps" style="background:#215C6B" title="#215C6B Pacific Teal"></div>
+    <div class="ps" style="background:#E8B86D" title="#E8B86D Lotus Gold"></div>
+    <div class="ps" style="background:#F4F1EC;border-color:rgba(0,0,0,0.1)" title="#F4F1EC Washi White"></div>
+    <div class="ps-divider"></div>
+    <span class="ps-label">Emerald Meridian →</span>
+    <div class="ps" style="background:#0D3B2E" title="#0D3B2E Forest Protocol"></div>
+    <div class="ps" style="background:#1A7A5E" title="#1A7A5E Meridian Green"></div>
+    <div class="ps" style="background:#52C9A0" title="#52C9A0 Leaf Signal"></div>
+    <div class="ps" style="background:#F2F9F6;border-color:rgba(0,0,0,0.1)" title="#F2F9F6 Mist White"></div>
+  </div>
+
+  <div class="theme-nav">
+    <a href="#website-dark" style="text-decoration:none"><div class="theme-btn" style="color:#E8B86D;border-color:rgba(232,184,109,0.3);">01 · Website Dark</div></a>
+    <a href="#website-light" style="text-decoration:none"><div class="theme-btn" style="color:#52C9A0;border-color:rgba(82,201,160,0.3);">02 · Website Light</div></a>
+    <a href="#website-hybrid" style="text-decoration:none"><div class="theme-btn" style="color:#2E7A8C;border-color:rgba(46,122,140,0.3);">03 · Website 60/40</div></a>
+    <a href="#app-dark" style="text-decoration:none"><div class="theme-btn" style="color:#E8B86D;border-color:rgba(232,184,109,0.3);">04 · App Dark</div></a>
+    <a href="#app-light" style="text-decoration:none"><div class="theme-btn" style="color:#52C9A0;border-color:rgba(82,201,160,0.3);">05 · App Light</div></a>
+    <a href="#app-hybrid" style="text-decoration:none"><div class="theme-btn" style="color:#2E7A8C;border-color:rgba(46,122,140,0.3);">06 · App 60/40</div></a>
+    <a href="#standard" style="text-decoration:none"><div class="theme-btn" style="color:rgba(244,241,236,0.5);border-color:rgba(255,255,255,0.1);">07 · Standard</div></a>
+    <a href="#vip" style="text-decoration:none"><div class="theme-btn" style="color:#E8B86D;border-color:rgba(232,184,109,0.5);background:rgba(232,184,109,0.06);">08 · VIP Platinum</div></a>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+  ①  WEBSITE — DARK THEME  (100% dark)
+     Primary surface: Obsidian Pacific deep tones
+     Accent: Pacific Teal + Lotus Gold
+     ESG signal: Leaf Signal on verified badges
+════════════════════════════════════════════════════ -->
+<div class="theme-section" id="website-dark">
+  <div class="section-label">
+    <div class="section-number" style="color:var(--op-gold)">01</div>
+    <div class="section-info">
+      <div class="section-title">Website — Dark Theme</div>
+      <div class="section-tag">Obsidian Pacific dominant · 100% dark · Lotus Gold accents · ESG Leaf Signal</div>
+    </div>
+    <div class="section-badge" style="color:var(--op-gold);border-color:rgba(232,184,109,0.3);background:rgba(232,184,109,0.06)">DARK · 100%</div>
+  </div>
+
+  <!-- Three screens: Homepage Hero, Trade Profile, Marketplace Feed -->
+  <div class="screen-grid">
+
+    <!-- Screen 1A: Homepage Hero (dark) -->
+    <div class="screen-card">
+      <div class="screen-tag">Homepage Hero</div>
+      <div style="display:flex;flex-direction:column;min-height:360px;background:#0C1820;">
+        <!-- Browser bar -->
+        <div class="browser-bar dark-bar">
+          <div class="bdot" style="background:#FF5F57"></div>
+          <div class="bdot" style="background:#FEBC2E"></div>
+          <div class="bdot" style="background:#28C840"></div>
+          <div class="burl">nexustrade.io</div>
+        </div>
+        <!-- Nav -->
+        <div style="display:flex;align-items:center;padding:10px 18px;gap:16px;border-bottom:1px solid rgba(255,255,255,0.06);background:#0C1820;">
+          <div style="display:flex;align-items:center;gap:7px;">
+            <div style="width:20px;height:20px;background:linear-gradient(135deg,#215C6B,#E8B86D);border-radius:4px;"></div>
+            <span style="color:#fff;font-size:11px;font-family:'Bebas Neue',sans-serif;letter-spacing:0.18em;">NEXUS</span>
+          </div>
+          <div style="display:flex;gap:14px;margin-left:8px;">
+            ${['Trade','Intelligence','ESG','Members'].map((t,i)=>`<span style="color:${i===0?'#E8B86D':'rgba(244,241,236,0.4)'};font-size:8px;letter-spacing:0.15em;text-transform:uppercase;font-family:'DM Mono',monospace;">${t}</span>`).join('')}
+          </div>
+          <div style="margin-left:auto;display:flex;gap:6px;">
+            <div style="border:1px solid rgba(232,184,109,0.3);color:#E8B86D;font-size:7px;letter-spacing:0.12em;padding:4px 10px;border-radius:3px;font-family:'DM Mono',monospace;">REQUEST ACCESS</div>
+            <div style="background:#E8B86D;color:#0C1820;font-size:7px;letter-spacing:0.12em;padding:4px 10px;border-radius:3px;font-weight:700;font-family:'DM Mono',monospace;">SIGN IN</div>
+          </div>
+        </div>
+        <!-- Hero -->
+        <div style="flex:1;display:flex;padding:20px 18px;gap:16px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-60px;right:-40px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(232,184,109,0.07) 0%,rgba(82,201,160,0.04) 40%,transparent 65%);pointer-events:none;"></div>
+          <!-- Left: copy -->
+          <div style="flex:0 0 48%;display:flex;flex-direction:column;justify-content:center;gap:10px;z-index:1;">
+            <div style="font-size:7px;letter-spacing:0.35em;text-transform:uppercase;color:#52C9A0;font-family:'DM Mono',monospace;opacity:0.85;">B2B Trade Network · 120+ Markets</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:#fff;line-height:1.0;letter-spacing:0.04em;">WHERE GLOBAL<br><span style="color:#E8B86D;">TRADE CLOSES.</span></div>
+            <div style="font-size:8.5px;color:rgba(244,241,236,0.45);line-height:1.85;max-width:190px;font-weight:300;">Connect with verified exporters, send RFQs, close deals in private rooms — LinkedIn for B2B trade.</div>
+            <div style="display:flex;gap:7px;margin-top:4px;align-items:center;">
+              <div style="background:#E8B86D;color:#0C1820;font-size:7px;letter-spacing:0.12em;padding:7px 13px;border-radius:3px;font-weight:700;font-family:'DM Mono',monospace;">JOIN FREE</div>
+              <div style="border:1px solid rgba(33,92,107,0.6);color:#2E7A8C;font-size:7px;letter-spacing:0.1em;padding:7px 11px;border-radius:3px;font-family:'DM Mono',monospace;">WATCH DEMO</div>
+            </div>
+            <!-- Stat row -->
+            <div style="display:flex;gap:10px;margin-top:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);">
+              ${[['14K+','Companies'],['$2.8B','Trade Vol'],['98','Countries']].map(([v,l])=>`<div><div style="font-family:'Bebas Neue',sans-serif;font-size:14px;color:#E8B86D;letter-spacing:0.04em;">${v}</div><div style="font-size:6.5px;color:rgba(244,241,236,0.3);letter-spacing:0.12em;text-transform:uppercase;font-family:'DM Mono',monospace;">${l}</div></div>`).join('')}
+            </div>
+          </div>
+          <!-- Right: dashboard preview -->
+          <div style="flex:1;background:rgba(18,33,48,0.8);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:7px;z-index:1;">
+            <div style="font-size:6.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(232,184,109,0.6);font-family:'DM Mono',monospace;border-bottom:1px solid rgba(255,255,255,0.05);padding-bottom:6px;">LIVE TRADE FEED</div>
+            ${[['Ghana · Cocoa Beans','4,000 MT · $3,200/MT','#52C9A0','GH'],['Vietnam · Textiles','22,000 pcs · $8/pc','#E8B86D','VN'],['India · Cotton','8,500 MT · $1,100/MT','#52C9A0','IN'],['UAE · Electronics','500 units · $2,400/u','#2E7A8C','AE']].map(([n,v,c,f])=>`
+            <div style="display:flex;align-items:center;gap:8px;padding:6px;background:rgba(12,24,32,0.6);border:1px solid rgba(255,255,255,0.05);border-radius:5px;">
+              <div style="width:22px;height:22px;background:linear-gradient(135deg,${c}40,${c}20);border:1px solid ${c}40;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:7px;color:${c};font-family:'Bebas Neue',sans-serif;flex-shrink:0;">${f}</div>
+              <div style="flex:1;">
+                <div style="font-size:8px;color:#F4F1EC;">${n}</div>
+                <div style="font-size:6.5px;color:rgba(244,241,236,0.35);font-family:'DM Mono',monospace;">${v}</div>
+              </div>
+              <div style="font-size:6.5px;color:${c};font-family:'DM Mono',monospace;opacity:0.8;">VIEW →</div>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 1B: Trade Profile (dark) -->
+    <div class="screen-card">
+      <div class="screen-tag">Business Profile</div>
+      <div style="display:flex;flex-direction:column;min-height:360px;background:#0C1820;">
+        <div class="browser-bar dark-bar">
+          <div class="bdot" style="background:#FF5F57"></div>
+          <div class="bdot" style="background:#FEBC2E"></div>
+          <div class="bdot" style="background:#28C840"></div>
+          <div class="burl">nexustrade.io/@ghana-origin-ltd</div>
+        </div>
+        <!-- Profile banner -->
+        <div style="height:64px;background:linear-gradient(135deg,#122130 0%,#215C6B 60%,#1A3045 100%);position:relative;flex-shrink:0;">
+          <div style="position:absolute;bottom:-20px;left:16px;width:40px;height:40px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:8px;border:2px solid #0C1820;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:13px;color:#fff;">GH</div>
+          <div style="position:absolute;top:10px;right:14px;display:flex;gap:6px;">
+            <div style="background:rgba(82,201,160,0.15);border:1px solid rgba(82,201,160,0.35);color:#52C9A0;font-size:6px;letter-spacing:0.14em;padding:3px 8px;border-radius:2px;font-family:'DM Mono',monospace;">✓ ESG CERTIFIED</div>
+            <div style="background:rgba(232,184,109,0.12);border:1px solid rgba(232,184,109,0.3);color:#E8B86D;font-size:6px;letter-spacing:0.14em;padding:3px 8px;border-radius:2px;font-family:'DM Mono',monospace;">✦ VERIFIED</div>
+          </div>
+        </div>
+        <!-- Profile content -->
+        <div style="padding:28px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1;">
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#F4F1EC;">Ghana Origin Ltd.</div>
+            <div style="font-size:8px;color:rgba(244,241,236,0.45);margin-top:2px;font-family:'DM Mono',monospace;">Agricultural Commodities Exporter · Accra, Ghana</div>
+          </div>
+          <!-- Stats bar -->
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+            ${[['$48M','GMV (2Y)'],['312','Deals Closed'],['4.9★','Trust Score'],['6Y','Active']].map(([v,l])=>`<div style="background:rgba(18,33,48,0.8);border:1px solid rgba(255,255,255,0.07);border-radius:5px;padding:7px;"><div style="font-family:'DM Mono',monospace;font-size:10px;color:#E8B86D;">${v}</div><div style="font-size:6px;color:rgba(244,241,236,0.3);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;">${l}</div></div>`).join('')}
+          </div>
+          <!-- Categories -->
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            ${['Cocoa Beans','Shea Butter','Cashews','Coffee'].map(t=>`<div style="background:rgba(33,92,107,0.2);border:1px solid rgba(33,92,107,0.35);color:#2E7A8C;font-size:6.5px;letter-spacing:0.1em;padding:3px 8px;border-radius:10px;font-family:'DM Mono',monospace;">${t}</div>`).join('')}
+          </div>
+          <!-- Action row -->
+          <div style="display:flex;gap:7px;margin-top:auto;">
+            <div style="flex:1;background:#E8B86D;color:#0C1820;font-size:7.5px;letter-spacing:0.1em;padding:8px;border-radius:4px;font-weight:700;text-align:center;font-family:'DM Mono',monospace;">SEND RFQ</div>
+            <div style="flex:1;background:rgba(33,92,107,0.2);border:1px solid rgba(33,92,107,0.4);color:#2E7A8C;font-size:7.5px;letter-spacing:0.1em;padding:8px;border-radius:4px;text-align:center;font-family:'DM Mono',monospace;">MESSAGE</div>
+            <div style="width:32px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;">⋯</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 1C: Marketplace Feed (dark) -->
+    <div class="screen-card">
+      <div class="screen-tag">Marketplace Feed</div>
+      <div style="display:flex;flex-direction:column;min-height:360px;background:#0C1820;">
+        <div class="browser-bar dark-bar">
+          <div class="bdot" style="background:#FF5F57"></div>
+          <div class="bdot" style="background:#FEBC2E"></div>
+          <div class="bdot" style="background:#28C840"></div>
+          <div class="burl">nexustrade.io/marketplace</div>
+        </div>
+        <!-- Filter bar -->
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:#122130;border-bottom:1px solid rgba(255,255,255,0.06);flex-shrink:0;">
+          <div style="flex:1;background:rgba(12,24,32,0.8);border:1px solid rgba(255,255,255,0.07);border-radius:4px;padding:5px 10px;font-size:7.5px;color:rgba(244,241,236,0.3);font-family:'DM Mono',monospace;">Search commodities, companies…</div>
+          ${['All','Agriculture','Textiles','Metals'].map((f,i)=>`<div style="font-size:7px;letter-spacing:0.1em;padding:4px 8px;border-radius:3px;font-family:'DM Mono',monospace;background:${i===0?'rgba(232,184,109,0.12)':'transparent'};border:1px solid ${i===0?'rgba(232,184,109,0.3)':'rgba(255,255,255,0.06)'};color:${i===0?'#E8B86D':'rgba(244,241,236,0.35)'};">${f}</div>`).join('')}
+        </div>
+        <!-- Listing cards -->
+        <div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:7px;overflow:hidden;">
+          ${[
+            ['Organic Cocoa Beans','Ghana Origin Ltd.','4,000 MT','$3,200/MT','#52C9A0','ESG','GH','Ghana'],
+            ['Premium Basmati Rice','Sona Foods India','12,000 MT','$680/MT','#E8B86D','CERTIFIED','IN','India'],
+            ['Egyptian Cotton Yarn','NileTex Export','200 tonnes','$4.2/kg','#2E7A8C','VERIFIED','EG','Egypt'],
+          ].map(([n,co,qty,price,c,badge,flag,origin])=>`
+          <div style="background:rgba(18,33,48,0.7);border:1px solid rgba(255,255,255,0.06);border-radius:7px;padding:10px;display:flex;gap:8px;">
+            <div style="width:32px;height:32px;background:linear-gradient(135deg,${c}30,${c}15);border:1px solid ${c}30;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:11px;color:${c};flex-shrink:0;">${flag}</div>
+            <div style="flex:1;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                <div style="font-size:9px;font-weight:600;color:#F4F1EC;font-family:'Syne',sans-serif;">${n}</div>
+                <div style="background:${c}18;border:1px solid ${c}35;color:${c};font-size:6px;letter-spacing:0.12em;padding:2px 6px;border-radius:2px;font-family:'DM Mono',monospace;flex-shrink:0;">${badge}</div>
+              </div>
+              <div style="font-size:7px;color:rgba(244,241,236,0.4);margin-top:2px;font-family:'DM Mono',monospace;">${co} · ${origin}</div>
+              <div style="display:flex;gap:10px;margin-top:5px;">
+                <div><span style="font-size:7px;color:rgba(244,241,236,0.3);">Volume: </span><span style="font-size:7px;color:#F4F1EC;font-family:'DM Mono',monospace;">${qty}</span></div>
+                <div><span style="font-size:7px;color:rgba(244,241,236,0.3);">Price: </span><span style="font-size:8px;color:#E8B86D;font-family:'DM Mono',monospace;font-weight:500;">${price}</span></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;justify-content:center;"><div style="background:#E8B86D;color:#0C1820;font-size:6.5px;letter-spacing:0.1em;padding:5px 9px;border-radius:3px;font-weight:700;font-family:'DM Mono',monospace;white-space:nowrap;">RFQ →</div></div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /screen-grid -->
+</div><!-- /#website-dark -->
+
+
+<!-- ═══════════════════════════════════════════════════
+  ②  WEBSITE — LIGHT THEME  (100% light)
+     Primary surface: Washi White + Mist White blend
+     Accent: Pacific Teal primary, Lotus Gold for premium
+     Meridian Green for ESG/sustainability signals
+════════════════════════════════════════════════════ -->
+<div class="theme-section" id="website-light">
+  <div class="section-label">
+    <div class="section-number" style="color:var(--em-leaf)">02</div>
+    <div class="section-info">
+      <div class="section-title">Website — Light Theme</div>
+      <div class="section-tag">Washi White · Mist White blend · Pacific Teal structure · Meridian Green ESG</div>
+    </div>
+    <div class="section-badge" style="color:#1A7A5E;border-color:rgba(26,122,94,0.3);background:rgba(26,122,94,0.06)">LIGHT · 100%</div>
+  </div>
+
+  <div class="screen-grid">
+
+    <!-- Screen 2A: Homepage Light -->
+    <div class="screen-card">
+      <div class="screen-tag">Homepage Hero</div>
+      <div style="display:flex;flex-direction:column;min-height:360px;background:#F4F1EC;">
+        <div class="browser-bar">
+          <div class="bdot" style="background:#FF5F57"></div>
+          <div class="bdot" style="background:#FEBC2E"></div>
+          <div class="bdot" style="background:#28C840"></div>
+          <div class="burl" style="background:#e8e4dc;color:#999;">nexustrade.io</div>
+        </div>
+        <!-- Nav light -->
+        <div style="display:flex;align-items:center;padding:10px 18px;gap:16px;border-bottom:1px solid rgba(0,0,0,0.07);background:#F4F1EC;">
+          <div style="display:flex;align-items:center;gap:7px;">
+            <div style="width:20px;height:20px;background:linear-gradient(135deg,#215C6B,#1A7A5E);border-radius:4px;"></div>
+            <span style="color:#0C1820;font-size:11px;font-family:'Bebas Neue',sans-serif;letter-spacing:0.18em;">NEXUS</span>
+          </div>
+          <div style="display:flex;gap:14px;margin-left:8px;">
+            ${['Trade','Intelligence','ESG','Members'].map((t,i)=>`<span style="color:${i===0?'#215C6B':'rgba(12,24,32,0.4)'};font-size:8px;letter-spacing:0.15em;text-transform:uppercase;font-family:'DM Mono',monospace;">${t}</span>`).join('')}
+          </div>
+          <div style="margin-left:auto;display:flex;gap:6px;">
+            <div style="border:1px solid rgba(33,92,107,0.3);color:#215C6B;font-size:7px;letter-spacing:0.12em;padding:4px 10px;border-radius:3px;font-family:'DM Mono',monospace;">REQUEST ACCESS</div>
+            <div style="background:#215C6B;color:#F4F1EC;font-size:7px;letter-spacing:0.12em;padding:4px 10px;border-radius:3px;font-weight:700;font-family:'DM Mono',monospace;">SIGN IN</div>
+          </div>
+        </div>
+        <!-- Hero light -->
+        <div style="flex:1;display:flex;padding:20px 18px;gap:16px;position:relative;overflow:hidden;background:linear-gradient(135deg,#F4F1EC 60%,#EBE6DE 100%);">
+          <div style="position:absolute;top:-40px;right:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(82,201,160,0.1) 0%,rgba(33,92,107,0.05) 50%,transparent 70%);pointer-events:none;"></div>
+          <div style="flex:0 0 48%;display:flex;flex-direction:column;justify-content:center;gap:10px;z-index:1;">
+            <div style="font-size:7px;letter-spacing:0.35em;text-transform:uppercase;color:#1A7A5E;font-family:'DM Mono',monospace;">B2B Trade Network · 120+ Markets</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:#0C1820;line-height:1.0;letter-spacing:0.04em;">WHERE GLOBAL<br><span style="color:#215C6B;">TRADE CLOSES.</span></div>
+            <div style="font-size:8.5px;color:rgba(12,24,32,0.5);line-height:1.85;max-width:190px;font-weight:300;">Connect with verified exporters, send RFQs, close deals in private rooms — LinkedIn for B2B trade.</div>
+            <div style="display:flex;gap:7px;margin-top:4px;align-items:center;">
+              <div style="background:#215C6B;color:#F4F1EC;font-size:7px;letter-spacing:0.12em;padding:7px 13px;border-radius:3px;font-weight:700;font-family:'DM Mono',monospace;">JOIN FREE</div>
+              <div style="border:1px solid rgba(33,92,107,0.25);color:#215C6B;font-size:7px;letter-spacing:0.1em;padding:7px 11px;border-radius:3px;font-family:'DM Mono',monospace;">WATCH DEMO</div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:8px;padding-top:10px;border-top:1px solid rgba(0,0,0,0.07);">
+              ${[['14K+','Companies'],['$2.8B','Trade Vol'],['98','Countries']].map(([v,l])=>`<div><div style="font-family:'Bebas Neue',sans-serif;font-size:14px;color:#215C6B;letter-spacing:0.04em;">${v}</div><div style="font-size:6.5px;color:rgba(12,24,32,0.35);letter-spacing:0.12em;text-transform:uppercase;font-family:'DM Mono',monospace;">${l}</div></div>`).join('')}
+            </div>
+          </div>
+          <div style="flex:1;background:#fff;border:1px solid rgba(0,0,0,0.07);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:7px;box-shadow:0 4px 24px rgba(12,24,32,0.08);">
+            <div style="font-size:6.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(33,92,107,0.6);font-family:'DM Mono',monospace;border-bottom:1px solid rgba(0,0,0,0.05);padding-bottom:6px;">LIVE TRADE FEED</div>
+            ${[['Ghana · Cocoa Beans','4,000 MT · $3,200/MT','#1A7A5E','GH'],['Vietnam · Textiles','22,000 pcs · $8/pc','#215C6B','VN'],['India · Cotton','8,500 MT · $1,100/MT','#1A7A5E','IN'],['UAE · Electronics','500 units · $2,400/u','#2E7A8C','AE']].map(([n,v,c,f])=>`
+            <div style="display:flex;align-items:center;gap:8px;padding:6px;background:${c}08;border:1px solid ${c}18;border-radius:5px;">
+              <div style="width:22px;height:22px;background:${c}18;border:1px solid ${c}30;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:7px;color:${c};font-family:'Bebas Neue',sans-serif;flex-shrink:0;">${f}</div>
+              <div style="flex:1;"><div style="font-size:8px;color:#0C1820;">${n}</div><div style="font-size:6.5px;color:rgba(12,24,32,0.4);font-family:'DM Mono',monospace;">${v}</div></div>
+              <div style="font-size:6.5px;color:${c};font-family:'DM Mono',monospace;">VIEW →</div>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 2B: Business Profile Light -->
+    <div class="screen-card">
+      <div class="screen-tag">Business Profile</div>
+      <div style="display:flex;flex-direction:column;min-height:360px;background:#F4F1EC;">
+        <div class="browser-bar">
+          <div class="bdot" style="background:#FF5F57"></div><div class="bdot" style="background:#FEBC2E"></div><div class="bdot" style="background:#28C840"></div>
+          <div class="burl" style="background:#e8e4dc;color:#999;">nexustrade.io/@ghana-origin-ltd</div>
+        </div>
+        <!-- Profile banner light -->
+        <div style="height:64px;background:linear-gradient(135deg,#215C6B 0%,#1A7A5E 60%,#2E7A8C 100%);position:relative;flex-shrink:0;">
+          <div style="position:absolute;bottom:-20px;left:16px;width:40px;height:40px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:8px;border:2px solid #F4F1EC;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:13px;color:#fff;">GH</div>
+          <div style="position:absolute;top:10px;right:14px;display:flex;gap:6px;">
+            <div style="background:rgba(82,201,160,0.25);border:1px solid rgba(82,201,160,0.5);color:#fff;font-size:6px;letter-spacing:0.14em;padding:3px 8px;border-radius:2px;font-family:'DM Mono',monospace;">✓ ESG CERTIFIED</div>
+            <div style="background:rgba(232,184,109,0.25);border:1px solid rgba(232,184,109,0.5);color:#fff;font-size:6px;letter-spacing:0.14em;padding:3px 8px;border-radius:2px;font-family:'DM Mono',monospace;">✦ VERIFIED</div>
+          </div>
+        </div>
+        <div style="padding:28px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1;">
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#0C1820;">Ghana Origin Ltd.</div>
+            <div style="font-size:8px;color:rgba(12,24,32,0.5);margin-top:2px;font-family:'DM Mono',monospace;">Agricultural Commodities Exporter · Accra, Ghana</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+            ${[['$48M','GMV (2Y)'],['312','Deals Closed'],['4.9★','Trust Score'],['6Y','Active']].map(([v,l])=>`<div style="background:#fff;border:1px solid rgba(0,0,0,0.07);border-radius:5px;padding:7px;box-shadow:0 1px 4px rgba(0,0,0,0.04);"><div style="font-family:'DM Mono',monospace;font-size:10px;color:#215C6B;">${v}</div><div style="font-size:6px;color:rgba(12,24,32,0.35);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;">${l}</div></div>`).join('')}
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            ${['Cocoa Beans','Shea Butter','Cashews','Coffee'].map(t=>`<div style="background:rgba(26,122,94,0.1);border:1px solid rgba(26,122,94,0.2);color:#1A7A5E;font-size:6.5px;letter-spacing:0.1em;padding:3px 8px;border-radius:10px;font-family:'DM Mono',monospace;">${t}</div>`).join('')}
+          </div>
+          <div style="display:flex;gap:7px;margin-top:auto;">
+            <div style="flex:1;background:#215C6B;color:#F4F1EC;font-size:7.5px;letter-spacing:0.1em;padding:8px;border-radius:4px;font-weight:700;text-align:center;font-family:'DM Mono',monospace;">SEND RFQ</div>
+            <div style="flex:1;background:#fff;border:1px solid rgba(33,92,107,0.2);color:#215C6B;font-size:7.5px;letter-spacing:0.1em;padding:8px;border-radius:4px;text-align:center;font-family:'DM Mono',monospace;">MESSAGE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 2C: Marketplace Light -->
+    <div class="screen-card">
+      <div class="screen-tag">Marketplace Feed</div>
+      <div style="display:flex;flex-direction:column;min-height:360px;background:#F2F9F6;">
+        <div class="browser-bar">
+          <div class="bdot" style="background:#FF5F57"></div><div class="bdot" style="background:#FEBC2E"></div><div class="bdot" style="background:#28C840"></div>
+          <div class="burl" style="background:#e8f5ef;color:#999;">nexustrade.io/marketplace</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:#E6F5EF;border-bottom:1px solid rgba(0,0,0,0.06);flex-shrink:0;">
+          <div style="flex:1;background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:4px;padding:5px 10px;font-size:7.5px;color:rgba(12,24,32,0.35);font-family:'DM Mono',monospace;">Search commodities, companies…</div>
+          ${['All','Agriculture','Textiles','Metals'].map((f,i)=>`<div style="font-size:7px;letter-spacing:0.1em;padding:4px 8px;border-radius:3px;font-family:'DM Mono',monospace;background:${i===0?'rgba(26,122,94,0.12)':'transparent'};border:1px solid ${i===0?'rgba(26,122,94,0.25)':'rgba(0,0,0,0.07)'};color:${i===0?'#1A7A5E':'rgba(12,24,32,0.4)'};">${f}</div>`).join('')}
+        </div>
+        <div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:7px;overflow:hidden;">
+          ${[
+            ['Organic Cocoa Beans','Ghana Origin Ltd.','4,000 MT','$3,200/MT','#1A7A5E','ESG','GH','Ghana'],
+            ['Premium Basmati Rice','Sona Foods India','12,000 MT','$680/MT','#215C6B','CERTIFIED','IN','India'],
+            ['Egyptian Cotton Yarn','NileTex Export','200 tonnes','$4.2/kg','#2E7A8C','VERIFIED','EG','Egypt'],
+          ].map(([n,co,qty,price,c,badge,flag,origin])=>`
+          <div style="background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:7px;padding:10px;display:flex;gap:8px;box-shadow:0 1px 6px rgba(0,0,0,0.04);">
+            <div style="width:32px;height:32px;background:${c}12;border:1px solid ${c}25;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:11px;color:${c};flex-shrink:0;">${flag}</div>
+            <div style="flex:1;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                <div style="font-size:9px;font-weight:600;color:#0C1820;font-family:'Syne',sans-serif;">${n}</div>
+                <div style="background:${c}12;border:1px solid ${c}28;color:${c};font-size:6px;letter-spacing:0.12em;padding:2px 6px;border-radius:2px;font-family:'DM Mono',monospace;flex-shrink:0;">${badge}</div>
+              </div>
+              <div style="font-size:7px;color:rgba(12,24,32,0.4);margin-top:2px;font-family:'DM Mono',monospace;">${co} · ${origin}</div>
+              <div style="display:flex;gap:10px;margin-top:5px;">
+                <div><span style="font-size:7px;color:rgba(12,24,32,0.35);">Volume: </span><span style="font-size:7px;color:#0C1820;font-family:'DM Mono',monospace;">${qty}</span></div>
+                <div><span style="font-size:7px;color:rgba(12,24,32,0.35);">Price: </span><span style="font-size:8px;color:#215C6B;font-family:'DM Mono',monospace;font-weight:500;">${price}</span></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;justify-content:center;"><div style="background:#215C6B;color:#F4F1EC;font-size:6.5px;letter-spacing:0.1em;padding:5px 9px;border-radius:3px;font-weight:700;font-family:'DM Mono',monospace;white-space:nowrap;">RFQ →</div></div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /#website-light -->
+
+
+<!-- ═══════════════════════════════════════════════════
+  ③  WEBSITE — 60% LIGHT / 40% DARK HYBRID
+     Top sections: Washi/Mist white (60%)
+     Hero and feature sections: Obsidian/Forest dark (40%)
+     Split-personality that transitions mid-page
+════════════════════════════════════════════════════ -->
+<div class="theme-section" id="website-hybrid">
+  <div class="section-label">
+    <div class="section-number" style="color:var(--op-teal-bright)">03</div>
+    <div class="section-info">
+      <div class="section-title">Website — 60% Light / 40% Dark Hybrid</div>
+      <div class="section-tag">Washi White nav/structure (60%) · Obsidian + Forest dark sections (40%) · Gradient transitions</div>
+    </div>
+    <div class="section-badge" style="color:#2E7A8C;border-color:rgba(46,122,140,0.3);background:rgba(46,122,140,0.06)">60L / 40D</div>
+  </div>
+
+  <div class="screen-grid">
+
+    <!-- Screen 3A: Hybrid Homepage -->
+    <div class="screen-card">
+      <div class="screen-tag">Homepage — Hybrid Split</div>
+      <div style="display:flex;flex-direction:column;min-height:360px;">
+        <div class="browser-bar">
+          <div class="bdot" style="background:#FF5F57"></div><div class="bdot" style="background:#FEBC2E"></div><div class="bdot" style="background:#28C840"></div>
+          <div class="burl" style="background:#e8e4dc;color:#999;">nexustrade.io</div>
+        </div>
+        <!-- Light nav (60% zone) -->
+        <div style="background:#F4F1EC;padding:10px 18px;display:flex;align-items:center;gap:16px;border-bottom:1px solid rgba(0,0,0,0.07);flex-shrink:0;">
+          <div style="display:flex;align-items:center;gap:7px;">
+            <div style="width:20px;height:20px;background:linear-gradient(135deg,#215C6B,#1A7A5E);border-radius:4px;"></div>
+            <span style="color:#0C1820;font-size:11px;font-family:'Bebas Neue',sans-serif;letter-spacing:0.18em;">NEXUS</span>
+          </div>
+          <div style="display:flex;gap:14px;margin-left:8px;">
+            ${['Trade','Intelligence','ESG','Members'].map((t,i)=>`<span style="color:${i===0?'#215C6B':'rgba(12,24,32,0.4)'};font-size:8px;letter-spacing:0.15em;text-transform:uppercase;font-family:'DM Mono',monospace;">${t}</span>`).join('')}
+          </div>
+          <div style="margin-left:auto;display:flex;gap:6px;">
+            <div style="border:1px solid rgba(33,92,107,0.3);color:#215C6B;font-size:7px;letter-spacing:0.12em;padding:4px 10px;border-radius:3px;font-family:'DM Mono',monospace;">REQUEST ACCESS</div>
+            <div style="background:#0C1820;color:#E8B86D;font-size:7px;letter-spacing:0.12em;padding:4px 10px;border-radius:3px;font-weight:700;font-family:'DM Mono',monospace;">SIGN IN</div>
+          </div>
+        </div>
+        <!-- Hero: dark (40% zone) -->
+        <div style="background:linear-gradient(160deg,#0C1820 0%,#0D3B2E 100%);padding:18px;display:flex;gap:14px;flex:1;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-30px;right:-30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(82,201,160,0.08) 0%,rgba(232,184,109,0.04) 40%,transparent 65%);pointer-events:none;"></div>
+          <div style="flex:0 0 46%;display:flex;flex-direction:column;justify-content:center;gap:10px;z-index:1;">
+            <div style="font-size:7px;letter-spacing:0.35em;text-transform:uppercase;color:#52C9A0;font-family:'DM Mono',monospace;opacity:0.85;">B2B Trade Network · 120+ Markets</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:#fff;line-height:1.0;letter-spacing:0.04em;">WHERE GLOBAL<br><span style="color:#E8B86D;">TRADE CLOSES.</span></div>
+            <div style="font-size:8.5px;color:rgba(244,241,236,0.45);line-height:1.85;max-width:185px;font-weight:300;">Connect with verified exporters, send RFQs, close deals in private rooms.</div>
+            <div style="display:flex;gap:7px;margin-top:4px;">
+              <div style="background:#E8B86D;color:#0C1820;font-size:7px;letter-spacing:0.12em;padding:7px 13px;border-radius:3px;font-weight:700;font-family:'DM Mono',monospace;">JOIN FREE</div>
+              <div style="background:rgba(82,201,160,0.12);border:1px solid rgba(82,201,160,0.3);color:#52C9A0;font-size:7px;letter-spacing:0.1em;padding:7px 11px;border-radius:3px;font-family:'DM Mono',monospace;">WATCH DEMO</div>
+            </div>
+          </div>
+          <div style="flex:1;background:rgba(244,241,236,0.06);border:1px solid rgba(244,241,236,0.08);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px;">
+            <div style="font-size:6.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(232,184,109,0.6);font-family:'DM Mono',monospace;border-bottom:1px solid rgba(255,255,255,0.05);padding-bottom:5px;">LIVE TRADE FEED</div>
+            ${[['Ghana · Cocoa','4,000 MT','#52C9A0'],['Vietnam · Textiles','22K pcs','#E8B86D'],['India · Cotton','8,500 MT','#52C9A0'],['UAE · Electronics','500 units','#2E7A8C']].map(([n,v,c])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:5px;background:rgba(12,24,32,0.4);border:1px solid rgba(255,255,255,0.05);border-radius:4px;"><span style="font-size:7.5px;color:#F4F1EC;">${n}</span><span style="font-size:7px;color:${c};font-family:'DM Mono',monospace;">${v}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 3B: Profile Hybrid -->
+    <div class="screen-card">
+      <div class="screen-tag">Business Profile — Hybrid</div>
+      <div style="display:flex;flex-direction:column;min-height:360px;">
+        <div class="browser-bar">
+          <div class="bdot" style="background:#FF5F57"></div><div class="bdot" style="background:#FEBC2E"></div><div class="bdot" style="background:#28C840"></div>
+          <div class="burl" style="background:#e8e4dc;color:#999;">nexustrade.io/@ghana-origin-ltd</div>
+        </div>
+        <!-- Dark banner (40% dark at top) -->
+        <div style="height:72px;background:linear-gradient(135deg,#0C1820 0%,#0D3B2E 60%,#1A3045 100%);position:relative;flex-shrink:0;">
+          <div style="position:absolute;bottom:-22px;left:16px;width:44px;height:44px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:9px;border:2px solid #F4F1EC;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:14px;color:#fff;">GH</div>
+          <div style="position:absolute;top:10px;right:14px;display:flex;gap:6px;">
+            <div style="background:rgba(82,201,160,0.2);border:1px solid rgba(82,201,160,0.4);color:#52C9A0;font-size:6px;letter-spacing:0.14em;padding:3px 8px;border-radius:2px;font-family:'DM Mono',monospace;">✓ ESG CERTIFIED</div>
+            <div style="background:rgba(232,184,109,0.15);border:1px solid rgba(232,184,109,0.35);color:#E8B86D;font-size:6px;letter-spacing:0.14em;padding:3px 8px;border-radius:2px;font-family:'DM Mono',monospace;">✦ VERIFIED</div>
+          </div>
+        </div>
+        <!-- Light body (60% light) -->
+        <div style="background:#F4F1EC;padding:30px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1;">
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#0C1820;">Ghana Origin Ltd.</div>
+            <div style="font-size:8px;color:rgba(12,24,32,0.5);margin-top:2px;font-family:'DM Mono',monospace;">Agricultural Commodities Exporter · Accra, Ghana</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+            ${[['$48M','GMV (2Y)'],['312','Deals'],['4.9★','Trust'],['6Y','Active']].map(([v,l])=>`<div style="background:#fff;border:1px solid rgba(0,0,0,0.07);border-radius:5px;padding:7px;box-shadow:0 1px 4px rgba(0,0,0,0.04);"><div style="font-family:'DM Mono',monospace;font-size:10px;color:#0C1820;font-weight:500;">${v}</div><div style="font-size:6px;color:rgba(12,24,32,0.35);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;">${l}</div></div>`).join('')}
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            ${['Cocoa Beans','Shea Butter','Cashews','Coffee'].map(t=>`<div style="background:rgba(13,59,46,0.08);border:1px solid rgba(13,59,46,0.15);color:#0D3B2E;font-size:6.5px;letter-spacing:0.1em;padding:3px 8px;border-radius:10px;font-family:'DM Mono',monospace;">${t}</div>`).join('')}
+          </div>
+          <div style="display:flex;gap:7px;margin-top:auto;">
+            <div style="flex:1;background:#0C1820;color:#E8B86D;font-size:7.5px;letter-spacing:0.1em;padding:8px;border-radius:4px;font-weight:700;text-align:center;font-family:'DM Mono',monospace;">SEND RFQ</div>
+            <div style="flex:1;background:#fff;border:1px solid rgba(33,92,107,0.2);color:#215C6B;font-size:7.5px;letter-spacing:0.1em;padding:8px;border-radius:4px;text-align:center;font-family:'DM Mono',monospace;">MESSAGE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 3C: Marketplace Hybrid -->
+    <div class="screen-card">
+      <div class="screen-tag">Marketplace — Hybrid</div>
+      <div style="display:flex;flex-direction:column;min-height:360px;">
+        <div class="browser-bar">
+          <div class="bdot" style="background:#FF5F57"></div><div class="bdot" style="background:#FEBC2E"></div><div class="bdot" style="background:#28C840"></div>
+          <div class="burl" style="background:#e8e4dc;color:#999;">nexustrade.io/marketplace</div>
+        </div>
+        <!-- Light filter bar -->
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:#EBE6DE;border-bottom:1px solid rgba(0,0,0,0.07);flex-shrink:0;">
+          <div style="flex:1;background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:4px;padding:5px 10px;font-size:7.5px;color:rgba(12,24,32,0.35);font-family:'DM Mono',monospace;">Search commodities…</div>
+          ${['All','Agriculture','Textiles','Metals'].map((f,i)=>`<div style="font-size:7px;padding:4px 8px;border-radius:3px;font-family:'DM Mono',monospace;background:${i===0?'#0C1820':'transparent'};border:1px solid ${i===0?'#0C1820':'rgba(0,0,0,0.08)'};color:${i===0?'#E8B86D':'rgba(12,24,32,0.4)'};">${f}</div>`).join('')}
+        </div>
+        <!-- Dark featured banner (40%) -->
+        <div style="background:linear-gradient(135deg,#0D3B2E,#0C1820);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.06);flex-shrink:0;">
+          <div>
+            <div style="font-size:7px;color:rgba(82,201,160,0.7);letter-spacing:0.2em;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:3px;">FEATURED DEALS</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;color:#fff;letter-spacing:0.05em;">12 NEW LISTINGS TODAY</div>
+          </div>
+          <div style="background:#E8B86D;color:#0C1820;font-size:7px;letter-spacing:0.1em;padding:5px 10px;border-radius:3px;font-weight:700;font-family:'DM Mono',monospace;">EXPLORE</div>
+        </div>
+        <!-- Light listing cards (60%) -->
+        <div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:7px;background:#F4F1EC;overflow:hidden;">
+          ${[
+            ['Organic Cocoa Beans','Ghana Origin Ltd.','$3,200/MT','#1A7A5E','GH'],
+            ['Premium Basmati Rice','Sona Foods India','$680/MT','#215C6B','IN'],
+            ['Egyptian Cotton Yarn','NileTex Export','$4.2/kg','#2E7A8C','EG'],
+          ].map(([n,co,price,c,flag])=>`
+          <div style="background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:7px;padding:9px;display:flex;align-items:center;gap:8px;box-shadow:0 1px 5px rgba(0,0,0,0.04);">
+            <div style="width:28px;height:28px;background:${c}12;border:1px solid ${c}25;border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:10px;color:${c};flex-shrink:0;">${flag}</div>
+            <div style="flex:1;">
+              <div style="font-size:8.5px;font-weight:600;color:#0C1820;font-family:'Syne',sans-serif;">${n}</div>
+              <div style="font-size:6.5px;color:rgba(12,24,32,0.4);font-family:'DM Mono',monospace;">${co}</div>
+            </div>
+            <div style="font-family:'DM Mono',monospace;font-size:9px;color:#0C1820;font-weight:500;">${price}</div>
+            <div style="background:#0C1820;color:#E8B86D;font-size:6.5px;letter-spacing:0.1em;padding:5px 9px;border-radius:3px;font-weight:700;font-family:'DM Mono',monospace;">RFQ</div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /#website-hybrid -->
+
+
+<!-- ═══════════════════════════════════════════════════
+  ④  APP UI — DARK THEME
+     Profile like LinkedIn · eCommerce listings · Chat room
+════════════════════════════════════════════════════ -->
+<div class="theme-section" id="app-dark">
+  <div class="section-label">
+    <div class="section-number" style="color:var(--op-gold)">04</div>
+    <div class="section-info">
+      <div class="section-title">App UI — Dark Theme</div>
+      <div class="section-tag">Mobile + Desktop · Obsidian Pacific deep darks · Lotus Gold primary actions · Leaf Signal ESG</div>
+    </div>
+    <div class="section-badge" style="color:var(--op-gold);border-color:rgba(232,184,109,0.3);background:rgba(232,184,109,0.06)">APP · DARK</div>
+  </div>
+
+  <div class="screen-grid">
+
+    <!-- App 4A: Profile View (dark) -->
+    <div class="screen-card">
+      <div class="screen-tag">App — Profile / LinkedIn-Style</div>
+      <div style="min-height:400px;background:#0C1820;display:flex;flex-direction:column;">
+        <!-- App top bar -->
+        <div style="background:#122130;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.06);flex-shrink:0;">
+          <div style="width:22px;height:22px;background:linear-gradient(135deg,#215C6B,#E8B86D);border-radius:5px;"></div>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:12px;color:#fff;letter-spacing:0.14em;flex:1;">NEXUS</span>
+          <div style="width:7px;height:7px;border-radius:50%;background:#52C9A0;box-shadow:0 0 6px rgba(82,201,160,0.6);"></div>
+          <div style="width:26px;height:26px;background:rgba(232,184,109,0.15);border:1px solid rgba(232,184,109,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#E8B86D;flex-shrink:0;">A</div>
+        </div>
+        <!-- Sidebar + content -->
+        <div style="display:flex;flex:1;overflow:hidden;">
+          <!-- Sidebar -->
+          <div style="width:48px;background:#0A1520;border-right:1px solid rgba(255,255,255,0.05);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:12px;flex-shrink:0;">
+            ${[['◈','Home',true],['⊞','Market',false],['✉','Chat',false],['⋯','More',false]].map(([i,l,a])=>`
+            <div style="width:32px;height:32px;background:${a?'rgba(232,184,109,0.12)':'transparent'};border:1px solid ${a?'rgba(232,184,109,0.25)':'rgba(255,255,255,0.04)'};border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:${a?'#E8B86D':'rgba(255,255,255,0.2)'};">${i}</div>`).join('')}
+          </div>
+          <!-- Profile -->
+          <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;">
+            <!-- Banner -->
+            <div style="height:56px;background:linear-gradient(135deg,#215C6B 0%,#122130 100%);position:relative;flex-shrink:0;">
+              <div style="position:absolute;bottom:-18px;left:12px;width:36px;height:36px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:7px;border:2px solid #0C1820;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:11px;color:#fff;">GH</div>
+            </div>
+            <div style="padding:22px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1;overflow:hidden;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div>
+                  <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:#F4F1EC;">Ghana Origin Ltd.</div>
+                  <div style="font-size:7px;color:rgba(244,241,236,0.4);font-family:'DM Mono',monospace;">Cocoa · Shea · Cashews</div>
+                </div>
+                <div style="display:flex;gap:4px;">
+                  <div style="background:rgba(82,201,160,0.12);border:1px solid rgba(82,201,160,0.3);color:#52C9A0;font-size:5.5px;letter-spacing:0.1em;padding:2px 6px;border-radius:2px;font-family:'DM Mono',monospace;">✓ ESG</div>
+                  <div style="background:rgba(232,184,109,0.1);border:1px solid rgba(232,184,109,0.25);color:#E8B86D;font-size:5.5px;letter-spacing:0.1em;padding:2px 6px;border-radius:2px;font-family:'DM Mono',monospace;">✦ VFD</div>
+                </div>
+              </div>
+              <!-- Metric row -->
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;">
+                ${[['$48M','GMV'],['312','Deals'],['4.9★','Score']].map(([v,l])=>`<div style="background:rgba(18,33,48,0.9);border:1px solid rgba(255,255,255,0.06);border-radius:5px;padding:6px;"><div style="font-family:'DM Mono',monospace;font-size:9.5px;color:#E8B86D;">${v}</div><div style="font-size:5.5px;color:rgba(244,241,236,0.3);text-transform:uppercase;letter-spacing:0.1em;">${l}</div></div>`).join('')}
+              </div>
+              <!-- Category tags -->
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                ${['Cocoa','Shea Butter','Cashews','Coffee','Spices'].map(t=>`<div style="background:rgba(33,92,107,0.18);border:1px solid rgba(33,92,107,0.3);color:#2E7A8C;font-size:5.5px;letter-spacing:0.08em;padding:2px 6px;border-radius:8px;font-family:'DM Mono',monospace;">${t}</div>`).join('')}
+              </div>
+              <!-- CTA -->
+              <div style="display:flex;gap:6px;margin-top:auto;">
+                <div style="flex:2;background:#E8B86D;color:#0C1820;font-size:7px;letter-spacing:0.1em;padding:7px;border-radius:4px;font-weight:700;text-align:center;font-family:'DM Mono',monospace;">SEND RFQ</div>
+                <div style="flex:1;background:rgba(33,92,107,0.2);border:1px solid rgba(33,92,107,0.4);color:#2E7A8C;font-size:7px;padding:7px;border-radius:4px;text-align:center;font-family:'DM Mono',monospace;">CHAT</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Bottom nav (mobile) -->
+        <div style="background:#0A1520;border-top:1px solid rgba(255,255,255,0.05);padding:8px;display:flex;justify-content:space-around;flex-shrink:0;">
+          ${[['◈','Home'],['⊞','Market'],['✉','Chat'],['⊕','Post'],['👤','Me']].map(([i,l],idx)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="font-size:13px;color:${idx===0?'#E8B86D':'rgba(255,255,255,0.2)'};">${i}</div><div style="font-size:5.5px;color:${idx===0?'#E8B86D':'rgba(255,255,255,0.2)'};letter-spacing:0.08em;font-family:'DM Mono',monospace;">${l}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- App 4B: eCommerce / Marketplace (dark) -->
+    <div class="screen-card">
+      <div class="screen-tag">App — eCommerce Listings</div>
+      <div style="min-height:400px;background:#0C1820;display:flex;flex-direction:column;">
+        <div style="background:#122130;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.06);flex-shrink:0;">
+          <span style="font-size:14px;color:rgba(255,255,255,0.5);">←</span>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:12px;color:#fff;letter-spacing:0.14em;flex:1;">MARKETPLACE</span>
+          <span style="font-size:14px;color:rgba(255,255,255,0.4);">⊞</span>
+          <span style="font-size:14px;color:#E8B86D;">⊕</span>
+        </div>
+        <!-- Search + filter -->
+        <div style="padding:8px 12px;background:#0C1820;border-bottom:1px solid rgba(255,255,255,0.05);flex-shrink:0;">
+          <div style="background:rgba(18,33,48,0.8);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:7px 12px;display:flex;align-items:center;gap:8px;margin-bottom:7px;">
+            <span style="font-size:11px;color:rgba(255,255,255,0.3);">⊕</span>
+            <span style="font-size:8px;color:rgba(244,241,236,0.3);font-family:'DM Mono',monospace;flex:1;">Find commodities, suppliers…</span>
+            <span style="font-size:9px;color:#E8B86D;font-family:'DM Mono',monospace;">⊡</span>
+          </div>
+          <div style="display:flex;gap:5px;overflow-x:auto;">
+            ${['All','Agriculture','Textiles','Metals','Chemicals'].map((f,i)=>`<div style="font-size:7px;padding:3px 8px;border-radius:10px;font-family:'DM Mono',monospace;background:${i===0?'#E8B86D':'rgba(255,255,255,0.05)'};color:${i===0?'#0C1820':'rgba(244,241,236,0.4)'};white-space:nowrap;flex-shrink:0;">${f}</div>`).join('')}
+          </div>
+        </div>
+        <!-- Listing cards -->
+        <div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:7px;overflow:hidden;">
+          ${[
+            ['Organic Cocoa Beans','Ghana Origin Ltd.','GH','4,000 MT','$3,200/MT','#52C9A0','ESG CERT'],
+            ['Premium Basmati Rice','Sona Foods India','IN','12,000 MT','$680/MT','#E8B86D','ISO 9001'],
+            ['Egyptian Cotton','NileTex Export','EG','200 T','$4.2/kg','#2E7A8C','VERIFIED'],
+          ].map(([n,co,flag,qty,price,c,badge])=>`
+          <div style="background:rgba(18,33,48,0.7);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:10px;display:flex;gap:8px;">
+            <div style="width:36px;height:36px;background:${c}20;border:1px solid ${c}30;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:12px;color:${c};flex-shrink:0;">${flag}</div>
+            <div style="flex:1;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:4px;">
+                <div style="font-size:9px;font-weight:600;color:#F4F1EC;font-family:'Syne',sans-serif;">${n}</div>
+                <div style="background:${c}15;border:1px solid ${c}30;color:${c};font-size:5.5px;letter-spacing:0.1em;padding:2px 5px;border-radius:2px;font-family:'DM Mono',monospace;flex-shrink:0;">${badge}</div>
+              </div>
+              <div style="font-size:7px;color:rgba(244,241,236,0.35);font-family:'DM Mono',monospace;">${co}</div>
+              <div style="display:flex;gap:8px;margin-top:5px;align-items:center;">
+                <span style="font-family:'DM Mono',monospace;font-size:10px;color:#E8B86D;font-weight:500;">${price}</span>
+                <span style="font-size:7px;color:rgba(244,241,236,0.3);">${qty}</span>
+                <div style="margin-left:auto;background:rgba(232,184,109,0.12);border:1px solid rgba(232,184,109,0.3);color:#E8B86D;font-size:6.5px;letter-spacing:0.08em;padding:3px 8px;border-radius:3px;font-family:'DM Mono',monospace;">RFQ →</div>
+              </div>
+            </div>
+          </div>`).join('')}
+        </div>
+        <!-- Bottom nav -->
+        <div style="background:#0A1520;border-top:1px solid rgba(255,255,255,0.05);padding:8px;display:flex;justify-content:space-around;flex-shrink:0;">
+          ${[['◈','Home'],['⊞','Market'],['✉','Chat'],['⊕','Post'],['👤','Me']].map(([i,l],idx)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="font-size:13px;color:${idx===1?'#E8B86D':'rgba(255,255,255,0.2)'};">${i}</div><div style="font-size:5.5px;color:${idx===1?'#E8B86D':'rgba(255,255,255,0.2)'};letter-spacing:0.08em;font-family:'DM Mono',monospace;">${l}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- App 4C: Chat / Deal Room (dark) -->
+    <div class="screen-card">
+      <div class="screen-tag">App — Deal Chat Room</div>
+      <div style="min-height:400px;background:#0C1820;display:flex;flex-direction:column;">
+        <!-- Chat header -->
+        <div style="background:#122130;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.06);flex-shrink:0;">
+          <span style="font-size:14px;color:rgba(255,255,255,0.5);">←</span>
+          <div style="width:28px;height:28px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:9px;color:#fff;flex-shrink:0;">GH</div>
+          <div style="flex:1;">
+            <div style="font-size:9.5px;font-weight:600;color:#F4F1EC;font-family:'Syne',sans-serif;">Ghana Origin Ltd.</div>
+            <div style="font-size:7px;color:#52C9A0;font-family:'DM Mono',monospace;">● Active · Private Deal Room</div>
+          </div>
+          <div style="background:rgba(232,184,109,0.1);border:1px solid rgba(232,184,109,0.25);color:#E8B86D;font-size:6.5px;letter-spacing:0.1em;padding:3px 8px;border-radius:3px;font-family:'DM Mono',monospace;">DEAL #4821</div>
+        </div>
+        <!-- Deal snapshot bar -->
+        <div style="padding:8px 14px;background:rgba(18,33,48,0.9);border-bottom:1px solid rgba(255,255,255,0.06);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0;">
+          ${[['4,000 MT','Volume'],['$3,200/MT','Asking'],['FOB Tema','Incoterm'],['30 Nov','Closing']].map(([v,l])=>`<div><div style="font-family:'DM Mono',monospace;font-size:9px;color:#E8B86D;">${v}</div><div style="font-size:6px;color:rgba(244,241,236,0.3);letter-spacing:0.08em;text-transform:uppercase;">${l}</div></div>`).join('')}
+        </div>
+        <!-- Chat messages -->
+        <div style="flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden;">
+          <!-- Them -->
+          <div style="display:flex;gap:8px;align-items:flex-end;">
+            <div style="width:24px;height:24px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:7px;color:#fff;">GH</div>
+            <div style="max-width:78%;background:rgba(26,48,69,0.9);border:1px solid rgba(255,255,255,0.07);border-radius:10px 10px 10px 2px;padding:9px 12px;">
+              <div style="font-size:8.5px;color:#F4F1EC;line-height:1.65;">Grade 1 certified by Ghana Cocoa Board. 4,000 MT at $3,200/MT — open to forward contracts for Q1 2025.</div>
+              <div style="font-size:6px;color:rgba(232,184,109,0.45);margin-top:4px;font-family:'DM Mono',monospace;">Ghana Origin Ltd.</div>
+            </div>
+          </div>
+          <!-- Me -->
+          <div style="display:flex;gap:8px;align-items:flex-end;justify-content:flex-end;">
+            <div style="max-width:78%;background:linear-gradient(135deg,#215C6B,#1A3045);border-radius:10px 10px 2px 10px;padding:9px 12px;">
+              <div style="font-size:8.5px;color:#F4F1EC;line-height:1.65;">Interested in Q1 forward. Share Ghana Cocoa Board cert and moisture specs. We can move at $3,100/MT for 2,500 MT.</div>
+              <div style="font-size:6px;color:rgba(82,201,160,0.5);margin-top:4px;text-align:right;font-family:'DM Mono',monospace;">Amara Resources</div>
+            </div>
+          </div>
+          <!-- Counter offer card -->
+          <div style="background:rgba(18,33,48,0.9);border:1px solid rgba(232,184,109,0.2);border-radius:8px;padding:10px;">
+            <div style="font-size:7px;color:rgba(232,184,109,0.6);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px;font-family:'DM Mono',monospace;">Structured Counter Offer</div>
+            <div style="font-family:'DM Mono',monospace;font-size:12px;color:#E8B86D;margin-bottom:4px;">$3,100/MT × 2,500 MT</div>
+            <div style="font-size:7px;color:rgba(244,241,236,0.4);margin-bottom:8px;font-family:'DM Mono',monospace;">Total: $7,750,000 incl. Q1 Forward</div>
+            <div style="display:flex;gap:6px;">
+              <div style="flex:1;background:#E8B86D;color:#0C1820;font-size:7px;letter-spacing:0.1em;padding:6px;border-radius:3px;font-weight:700;text-align:center;font-family:'DM Mono',monospace;">ACCEPT</div>
+              <div style="flex:1;background:rgba(33,92,107,0.2);border:1px solid rgba(33,92,107,0.4);color:#2E7A8C;font-size:7px;padding:6px;border-radius:3px;text-align:center;font-family:'DM Mono',monospace;">COUNTER</div>
+              <div style="flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);color:rgba(244,241,236,0.4);font-size:7px;padding:6px;border-radius:3px;text-align:center;font-family:'DM Mono',monospace;">DECLINE</div>
+            </div>
+          </div>
+        </div>
+        <!-- Chat input -->
+        <div style="padding:10px 12px;border-top:1px solid rgba(255,255,255,0.06);display:flex;gap:7px;align-items:center;background:#0A1520;flex-shrink:0;">
+          <div style="flex:1;background:rgba(18,33,48,0.8);border:1px solid rgba(255,255,255,0.07);border-radius:6px;padding:7px 10px;font-size:8px;color:rgba(244,241,236,0.25);font-family:'DM Mono',monospace;">Reply in deal room…</div>
+          <div style="width:28px;height:28px;background:rgba(232,184,109,0.1);border:1px solid rgba(232,184,109,0.25);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">📎</div>
+          <div style="width:28px;height:28px;background:#E8B86D;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#0C1820;flex-shrink:0;">→</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /#app-dark -->
+
+
+<!-- ═══════════════════════════════════════════════════
+  ⑤  APP UI — LIGHT THEME
+════════════════════════════════════════════════════ -->
+<div class="theme-section" id="app-light">
+  <div class="section-label">
+    <div class="section-number" style="color:var(--em-meridian)">05</div>
+    <div class="section-info">
+      <div class="section-title">App UI — Light Theme</div>
+      <div class="section-tag">Washi White surfaces · Pacific Teal structure · Meridian Green ESG accents · Corporate clarity</div>
+    </div>
+    <div class="section-badge" style="color:#1A7A5E;border-color:rgba(26,122,94,0.3);background:rgba(26,122,94,0.06)">APP · LIGHT</div>
+  </div>
+
+  <div class="screen-grid">
+
+    <!-- App 5A: Profile Light -->
+    <div class="screen-card">
+      <div class="screen-tag">App — Profile / LinkedIn-Style</div>
+      <div style="min-height:400px;background:#F4F1EC;display:flex;flex-direction:column;">
+        <div style="background:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(0,0,0,0.07);flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,0.05);">
+          <div style="width:22px;height:22px;background:linear-gradient(135deg,#215C6B,#1A7A5E);border-radius:5px;"></div>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:12px;color:#0C1820;letter-spacing:0.14em;flex:1;">NEXUS</span>
+          <div style="width:26px;height:26px;background:rgba(33,92,107,0.1);border:1px solid rgba(33,92,107,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#215C6B;flex-shrink:0;">A</div>
+        </div>
+        <div style="display:flex;flex:1;overflow:hidden;">
+          <div style="width:48px;background:#fff;border-right:1px solid rgba(0,0,0,0.06);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:12px;flex-shrink:0;box-shadow:1px 0 4px rgba(0,0,0,0.03);">
+            ${[['◈','Home',true],['⊞','Market',false],['✉','Chat',false],['⋯','More',false]].map(([i,l,a])=>`
+            <div style="width:32px;height:32px;background:${a?'rgba(33,92,107,0.1)':'transparent'};border:1px solid ${a?'rgba(33,92,107,0.2)':'rgba(0,0,0,0.05)'};border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:${a?'#215C6B':'rgba(12,24,32,0.2)'};">${i}</div>`).join('')}
+          </div>
+          <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;">
+            <div style="height:56px;background:linear-gradient(135deg,#215C6B 0%,#1A7A5E 100%);position:relative;flex-shrink:0;">
+              <div style="position:absolute;bottom:-18px;left:12px;width:36px;height:36px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:7px;border:2px solid #F4F1EC;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:11px;color:#fff;">GH</div>
+            </div>
+            <div style="background:#fff;padding:22px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div>
+                  <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:#0C1820;">Ghana Origin Ltd.</div>
+                  <div style="font-size:7px;color:rgba(12,24,32,0.45);font-family:'DM Mono',monospace;">Cocoa · Shea · Cashews</div>
+                </div>
+                <div style="display:flex;gap:4px;">
+                  <div style="background:rgba(26,122,94,0.1);border:1px solid rgba(26,122,94,0.2);color:#1A7A5E;font-size:5.5px;letter-spacing:0.1em;padding:2px 6px;border-radius:2px;font-family:'DM Mono',monospace;">✓ ESG</div>
+                  <div style="background:rgba(232,184,109,0.12);border:1px solid rgba(232,184,109,0.25);color:#C89A4E;font-size:5.5px;letter-spacing:0.1em;padding:2px 6px;border-radius:2px;font-family:'DM Mono',monospace;">✦ VFD</div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;">
+                ${[['$48M','GMV'],['312','Deals'],['4.9★','Score']].map(([v,l])=>`<div style="background:#F4F1EC;border:1px solid rgba(0,0,0,0.06);border-radius:5px;padding:6px;"><div style="font-family:'DM Mono',monospace;font-size:9.5px;color:#215C6B;">${v}</div><div style="font-size:5.5px;color:rgba(12,24,32,0.35);text-transform:uppercase;letter-spacing:0.1em;">${l}</div></div>`).join('')}
+              </div>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                ${['Cocoa','Shea Butter','Cashews','Coffee'].map(t=>`<div style="background:rgba(26,122,94,0.08);border:1px solid rgba(26,122,94,0.15);color:#1A7A5E;font-size:5.5px;letter-spacing:0.08em;padding:2px 6px;border-radius:8px;font-family:'DM Mono',monospace;">${t}</div>`).join('')}
+              </div>
+              <div style="display:flex;gap:6px;margin-top:auto;">
+                <div style="flex:2;background:#215C6B;color:#F4F1EC;font-size:7px;letter-spacing:0.1em;padding:7px;border-radius:4px;font-weight:700;text-align:center;font-family:'DM Mono',monospace;">SEND RFQ</div>
+                <div style="flex:1;background:#F4F1EC;border:1px solid rgba(33,92,107,0.2);color:#215C6B;font-size:7px;padding:7px;border-radius:4px;text-align:center;font-family:'DM Mono',monospace;">CHAT</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border-top:1px solid rgba(0,0,0,0.06);padding:8px;display:flex;justify-content:space-around;flex-shrink:0;">
+          ${[['◈','Home'],['⊞','Market'],['✉','Chat'],['⊕','Post'],['👤','Me']].map(([i,l],idx)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="font-size:13px;color:${idx===0?'#215C6B':'rgba(12,24,32,0.2)'};">${i}</div><div style="font-size:5.5px;color:${idx===0?'#215C6B':'rgba(12,24,32,0.2)'};letter-spacing:0.08em;font-family:'DM Mono',monospace;">${l}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- App 5B: eCommerce Light -->
+    <div class="screen-card">
+      <div class="screen-tag">App — eCommerce Listings</div>
+      <div style="min-height:400px;background:#F2F9F6;display:flex;flex-direction:column;">
+        <div style="background:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(0,0,0,0.06);flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,0.04);">
+          <span style="font-size:14px;color:rgba(12,24,32,0.35);">←</span>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:12px;color:#0C1820;letter-spacing:0.14em;flex:1;">MARKETPLACE</span>
+          <span style="font-size:14px;color:#1A7A5E;">⊞</span>
+        </div>
+        <div style="padding:8px 12px;background:#fff;border-bottom:1px solid rgba(0,0,0,0.05);flex-shrink:0;">
+          <div style="background:#F2F9F6;border:1px solid rgba(0,0,0,0.07);border-radius:6px;padding:7px 12px;display:flex;align-items:center;gap:8px;margin-bottom:7px;">
+            <span style="font-size:11px;color:rgba(12,24,32,0.3);">⊕</span>
+            <span style="font-size:8px;color:rgba(12,24,32,0.3);font-family:'DM Mono',monospace;flex:1;">Find commodities, suppliers…</span>
+          </div>
+          <div style="display:flex;gap:5px;overflow-x:auto;">
+            ${['All','Agriculture','Textiles','Metals','Chemicals'].map((f,i)=>`<div style="font-size:7px;padding:3px 8px;border-radius:10px;font-family:'DM Mono',monospace;background:${i===0?'#215C6B':'#F4F1EC'};border:1px solid ${i===0?'#215C6B':'rgba(0,0,0,0.08)'};color:${i===0?'#fff':'rgba(12,24,32,0.45)'};white-space:nowrap;flex-shrink:0;">${f}</div>`).join('')}
+          </div>
+        </div>
+        <div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:7px;overflow:hidden;">
+          ${[
+            ['Organic Cocoa Beans','Ghana Origin Ltd.','GH','4,000 MT','$3,200/MT','#1A7A5E','ESG CERT'],
+            ['Premium Basmati Rice','Sona Foods India','IN','12,000 MT','$680/MT','#215C6B','ISO 9001'],
+            ['Egyptian Cotton','NileTex Export','EG','200 T','$4.2/kg','#2E7A8C','VERIFIED'],
+          ].map(([n,co,flag,qty,price,c,badge])=>`
+          <div style="background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:8px;padding:10px;display:flex;gap:8px;box-shadow:0 1px 5px rgba(0,0,0,0.04);">
+            <div style="width:36px;height:36px;background:${c}10;border:1px solid ${c}20;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:12px;color:${c};flex-shrink:0;">${flag}</div>
+            <div style="flex:1;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:4px;">
+                <div style="font-size:9px;font-weight:600;color:#0C1820;font-family:'Syne',sans-serif;">${n}</div>
+                <div style="background:${c}10;border:1px solid ${c}25;color:${c};font-size:5.5px;letter-spacing:0.1em;padding:2px 5px;border-radius:2px;font-family:'DM Mono',monospace;flex-shrink:0;">${badge}</div>
+              </div>
+              <div style="font-size:7px;color:rgba(12,24,32,0.4);font-family:'DM Mono',monospace;">${co}</div>
+              <div style="display:flex;gap:8px;margin-top:5px;align-items:center;">
+                <span style="font-family:'DM Mono',monospace;font-size:10px;color:#0C1820;font-weight:500;">${price}</span>
+                <span style="font-size:7px;color:rgba(12,24,32,0.35);">${qty}</span>
+                <div style="margin-left:auto;background:#215C6B;color:#fff;font-size:6.5px;letter-spacing:0.08em;padding:3px 8px;border-radius:3px;font-family:'DM Mono',monospace;">RFQ →</div>
+              </div>
+            </div>
+          </div>`).join('')}
+        </div>
+        <div style="background:#fff;border-top:1px solid rgba(0,0,0,0.06);padding:8px;display:flex;justify-content:space-around;flex-shrink:0;">
+          ${[['◈','Home'],['⊞','Market'],['✉','Chat'],['⊕','Post'],['👤','Me']].map(([i,l],idx)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="font-size:13px;color:${idx===1?'#215C6B':'rgba(12,24,32,0.2)'};">${i}</div><div style="font-size:5.5px;color:${idx===1?'#215C6B':'rgba(12,24,32,0.2)'};letter-spacing:0.08em;font-family:'DM Mono',monospace;">${l}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- App 5C: Chat Light -->
+    <div class="screen-card">
+      <div class="screen-tag">App — Deal Chat Room</div>
+      <div style="min-height:400px;background:#F2F9F6;display:flex;flex-direction:column;">
+        <div style="background:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(0,0,0,0.06);flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,0.04);">
+          <span style="font-size:14px;color:rgba(12,24,32,0.35);">←</span>
+          <div style="width:28px;height:28px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:9px;color:#fff;flex-shrink:0;">GH</div>
+          <div style="flex:1;">
+            <div style="font-size:9.5px;font-weight:600;color:#0C1820;font-family:'Syne',sans-serif;">Ghana Origin Ltd.</div>
+            <div style="font-size:7px;color:#1A7A5E;font-family:'DM Mono',monospace;">● Active · Deal Room</div>
+          </div>
+          <div style="background:rgba(33,92,107,0.08);border:1px solid rgba(33,92,107,0.2);color:#215C6B;font-size:6.5px;letter-spacing:0.1em;padding:3px 8px;border-radius:3px;font-family:'DM Mono',monospace;">DEAL #4821</div>
+        </div>
+        <!-- Deal snapshot -->
+        <div style="padding:8px 14px;background:#E6F5EF;border-bottom:1px solid rgba(0,0,0,0.06);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0;">
+          ${[['4,000 MT','Volume'],['$3,200/MT','Asking'],['FOB Tema','Incoterm'],['30 Nov','Closing']].map(([v,l])=>`<div><div style="font-family:'DM Mono',monospace;font-size:9px;color:#0C1820;font-weight:500;">${v}</div><div style="font-size:6px;color:rgba(12,24,32,0.35);letter-spacing:0.08em;text-transform:uppercase;">${l}</div></div>`).join('')}
+        </div>
+        <div style="flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden;">
+          <div style="display:flex;gap:8px;align-items:flex-end;">
+            <div style="width:24px;height:24px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:7px;color:#fff;">GH</div>
+            <div style="max-width:78%;background:#fff;border:1px solid rgba(0,0,0,0.07);border-radius:10px 10px 10px 2px;padding:9px 12px;box-shadow:0 1px 4px rgba(0,0,0,0.05);">
+              <div style="font-size:8.5px;color:#0C1820;line-height:1.65;">Grade 1 certified by Ghana Cocoa Board. 4,000 MT at $3,200/MT — open to forward contracts for Q1 2025.</div>
+              <div style="font-size:6px;color:rgba(200,154,78,0.6);margin-top:4px;font-family:'DM Mono',monospace;">Ghana Origin Ltd.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-end;justify-content:flex-end;">
+            <div style="max-width:78%;background:#215C6B;border-radius:10px 10px 2px 10px;padding:9px 12px;">
+              <div style="font-size:8.5px;color:#F4F1EC;line-height:1.65;">Interested in Q1 forward. Can you share the Ghana Cocoa Board cert and moisture specs? Moving at $3,100/MT for 2,500 MT.</div>
+              <div style="font-size:6px;color:rgba(82,201,160,0.6);margin-top:4px;text-align:right;font-family:'DM Mono',monospace;">Amara Resources</div>
+            </div>
+          </div>
+          <!-- Counter offer light -->
+          <div style="background:#fff;border:1px solid rgba(33,92,107,0.15);border-radius:8px;padding:10px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+            <div style="font-size:7px;color:rgba(33,92,107,0.6);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px;font-family:'DM Mono',monospace;">Structured Counter Offer</div>
+            <div style="font-family:'DM Mono',monospace;font-size:12px;color:#0C1820;margin-bottom:3px;">$3,100/MT × 2,500 MT</div>
+            <div style="font-size:7px;color:rgba(12,24,32,0.4);margin-bottom:8px;font-family:'DM Mono',monospace;">Total: $7,750,000 incl. Q1 Forward</div>
+            <div style="display:flex;gap:6px;">
+              <div style="flex:1;background:#215C6B;color:#fff;font-size:7px;letter-spacing:0.1em;padding:6px;border-radius:3px;font-weight:700;text-align:center;font-family:'DM Mono',monospace;">ACCEPT</div>
+              <div style="flex:1;background:rgba(232,184,109,0.1);border:1px solid rgba(232,184,109,0.3);color:#C89A4E;font-size:7px;padding:6px;border-radius:3px;text-align:center;font-family:'DM Mono',monospace;">COUNTER</div>
+              <div style="flex:1;background:#F4F1EC;border:1px solid rgba(0,0,0,0.08);color:rgba(12,24,32,0.4);font-size:7px;padding:6px;border-radius:3px;text-align:center;font-family:'DM Mono',monospace;">DECLINE</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid rgba(0,0,0,0.06);display:flex;gap:7px;align-items:center;background:#fff;flex-shrink:0;">
+          <div style="flex:1;background:#F2F9F6;border:1px solid rgba(0,0,0,0.07);border-radius:6px;padding:7px 10px;font-size:8px;color:rgba(12,24,32,0.3);font-family:'DM Mono',monospace;">Reply in deal room…</div>
+          <div style="width:28px;height:28px;background:#F4F1EC;border:1px solid rgba(0,0,0,0.08);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">📎</div>
+          <div style="width:28px;height:28px;background:#215C6B;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex-shrink:0;">→</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /#app-light -->
+
+
+<!-- ═══════════════════════════════════════════════════
+  ⑥  APP UI — 60% LIGHT / 40% DARK HYBRID
+════════════════════════════════════════════════════ -->
+<div class="theme-section" id="app-hybrid">
+  <div class="section-label">
+    <div class="section-number" style="color:var(--op-teal-bright)">06</div>
+    <div class="section-info">
+      <div class="section-title">App UI — 60% Light / 40% Dark Hybrid</div>
+      <div class="section-tag">Light chrome + headers (60%) · Dark featured panels, deal rooms, data zones (40%)</div>
+    </div>
+    <div class="section-badge" style="color:#2E7A8C;border-color:rgba(46,122,140,0.3);background:rgba(46,122,140,0.06)">APP · 60L/40D</div>
+  </div>
+
+  <div class="screen-grid">
+    <!-- App 6A: Hybrid Profile -->
+    <div class="screen-card">
+      <div class="screen-tag">App — Profile Hybrid</div>
+      <div style="min-height:400px;display:flex;flex-direction:column;">
+        <!-- Light top bar -->
+        <div style="background:#F4F1EC;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(0,0,0,0.07);flex-shrink:0;">
+          <div style="width:22px;height:22px;background:linear-gradient(135deg,#215C6B,#1A7A5E);border-radius:5px;"></div>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:12px;color:#0C1820;letter-spacing:0.14em;flex:1;">NEXUS</span>
+          <div style="width:26px;height:26px;background:rgba(33,92,107,0.12);border:1px solid rgba(33,92,107,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#215C6B;">A</div>
+        </div>
+        <!-- Dark banner (40%) -->
+        <div style="height:64px;background:linear-gradient(135deg,#0C1820,#0D3B2E 60%,#215C6B 100%);position:relative;flex-shrink:0;">
+          <div style="position:absolute;bottom:-20px;left:12px;width:40px;height:40px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:8px;border:2px solid #F4F1EC;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:12px;color:#fff;">GH</div>
+          <div style="position:absolute;top:8px;right:12px;display:flex;gap:5px;">
+            <div style="background:rgba(82,201,160,0.2);border:1px solid rgba(82,201,160,0.4);color:#52C9A0;font-size:5.5px;padding:2px 6px;border-radius:2px;font-family:'DM Mono',monospace;">✓ ESG</div>
+            <div style="background:rgba(232,184,109,0.15);border:1px solid rgba(232,184,109,0.35);color:#E8B86D;font-size:5.5px;padding:2px 6px;border-radius:2px;font-family:'DM Mono',monospace;">✦ VFD</div>
+          </div>
+        </div>
+        <!-- Light body (60%) -->
+        <div style="background:#F4F1EC;padding:26px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1;">
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:#0C1820;">Ghana Origin Ltd.</div>
+            <div style="font-size:7px;color:rgba(12,24,32,0.45);font-family:'DM Mono',monospace;">Cocoa · Shea · Cashews</div>
+          </div>
+          <!-- Dark stats panel (40% element within 60% zone) -->
+          <div style="background:#0C1820;border-radius:7px;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+            ${[['$48M','GMV'],['312','Deals'],['4.9★','Score']].map(([v,l])=>`<div style="text-align:center;"><div style="font-family:'DM Mono',monospace;font-size:10px;color:#E8B86D;">${v}</div><div style="font-size:5.5px;color:rgba(244,241,236,0.35);text-transform:uppercase;letter-spacing:0.1em;">${l}</div></div>`).join('')}
+          </div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            ${['Cocoa','Shea Butter','Cashews','Coffee'].map(t=>`<div style="background:rgba(26,122,94,0.08);border:1px solid rgba(26,122,94,0.15);color:#1A7A5E;font-size:5.5px;letter-spacing:0.08em;padding:2px 6px;border-radius:8px;font-family:'DM Mono',monospace;">${t}</div>`).join('')}
+          </div>
+          <div style="display:flex;gap:6px;margin-top:auto;">
+            <div style="flex:2;background:#0C1820;color:#E8B86D;font-size:7px;letter-spacing:0.1em;padding:7px;border-radius:4px;font-weight:700;text-align:center;font-family:'DM Mono',monospace;">SEND RFQ</div>
+            <div style="flex:1;background:#fff;border:1px solid rgba(33,92,107,0.2);color:#215C6B;font-size:7px;padding:7px;border-radius:4px;text-align:center;font-family:'DM Mono',monospace;">CHAT</div>
+          </div>
+        </div>
+        <div style="background:#F4F1EC;border-top:1px solid rgba(0,0,0,0.07);padding:8px;display:flex;justify-content:space-around;flex-shrink:0;">
+          ${[['◈','Home'],['⊞','Market'],['✉','Chat'],['⊕','Post'],['👤','Me']].map(([i,l],idx)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="font-size:13px;color:${idx===0?'#0C1820':'rgba(12,24,32,0.2)'};">${i}</div><div style="font-size:5.5px;color:${idx===0?'#0C1820':'rgba(12,24,32,0.2)'};letter-spacing:0.08em;font-family:'DM Mono',monospace;">${l}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- App 6B: Hybrid eCommerce -->
+    <div class="screen-card">
+      <div class="screen-tag">App — eCommerce Hybrid</div>
+      <div style="min-height:400px;display:flex;flex-direction:column;">
+        <div style="background:#F4F1EC;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(0,0,0,0.07);flex-shrink:0;">
+          <span style="color:rgba(12,24,32,0.4);font-size:14px;">←</span>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:12px;color:#0C1820;letter-spacing:0.14em;flex:1;">MARKETPLACE</span>
+          <span style="color:#1A7A5E;font-size:14px;">⊞</span>
+        </div>
+        <!-- Dark featured banner (40% zone) -->
+        <div style="background:linear-gradient(135deg,#0C1820,#0D3B2E);padding:12px;flex-shrink:0;">
+          <div style="font-size:6.5px;color:rgba(82,201,160,0.7);letter-spacing:0.2em;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:5px;">TODAY'S FEATURED</div>
+          <div style="display:flex;gap:8px;">
+            ${[['Cocoa','GH','#52C9A0'],['Rice','IN','#E8B86D'],['Cotton','EG','#2E7A8C']].map(([n,f,c])=>`<div style="flex:1;background:rgba(244,241,236,0.06);border:1px solid rgba(255,255,255,0.07);border-radius:6px;padding:7px;text-align:center;"><div style="font-size:11px;color:${c};font-family:'Bebas Neue',sans-serif;margin-bottom:2px;">${f}</div><div style="font-size:7px;color:rgba(244,241,236,0.5);font-family:'DM Mono',monospace;">${n}</div></div>`).join('')}
+          </div>
+        </div>
+        <!-- Light listings (60%) -->
+        <div style="flex:1;padding:8px;display:flex;flex-direction:column;gap:6px;background:#F4F1EC;overflow:hidden;">
+          <div style="background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:5px;padding:6px 10px;display:flex;align-items:center;gap:7px;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+            <span style="font-size:10px;color:rgba(12,24,32,0.3);">⊕</span>
+            <span style="font-size:7.5px;color:rgba(12,24,32,0.3);font-family:'DM Mono',monospace;flex:1;">Search commodities…</span>
+          </div>
+          ${[
+            ['Organic Cocoa Beans','Ghana Origin · GH','$3,200/MT','#1A7A5E'],
+            ['Premium Basmati Rice','Sona Foods · IN','$680/MT','#215C6B'],
+            ['Egyptian Cotton','NileTex · EG','$4.2/kg','#2E7A8C'],
+          ].map(([n,co,price,c])=>`
+          <div style="background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:7px;padding:9px;display:flex;align-items:center;gap:7px;box-shadow:0 1px 4px rgba(0,0,0,0.04);">
+            <div style="flex:1;"><div style="font-size:8.5px;font-weight:600;color:#0C1820;font-family:'Syne',sans-serif;">${n}</div><div style="font-size:6.5px;color:rgba(12,24,32,0.4);font-family:'DM Mono',monospace;">${co}</div></div>
+            <div style="font-family:'DM Mono',monospace;font-size:9px;color:${c};">${price}</div>
+            <div style="background:#0C1820;color:#E8B86D;font-size:6px;padding:4px 7px;border-radius:3px;font-family:'DM Mono',monospace;">RFQ</div>
+          </div>`).join('')}
+        </div>
+        <div style="background:#F4F1EC;border-top:1px solid rgba(0,0,0,0.07);padding:8px;display:flex;justify-content:space-around;flex-shrink:0;">
+          ${[['◈','Home'],['⊞','Market'],['✉','Chat'],['⊕','Post'],['👤','Me']].map(([i,l],idx)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="font-size:13px;color:${idx===1?'#0C1820':'rgba(12,24,32,0.2)'};">${i}</div><div style="font-size:5.5px;color:${idx===1?'#0C1820':'rgba(12,24,32,0.2)'};letter-spacing:0.08em;font-family:'DM Mono',monospace;">${l}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- App 6C: Hybrid Chat -->
+    <div class="screen-card">
+      <div class="screen-tag">App — Deal Chat Hybrid</div>
+      <div style="min-height:400px;display:flex;flex-direction:column;">
+        <!-- Light header -->
+        <div style="background:#F4F1EC;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(0,0,0,0.07);flex-shrink:0;">
+          <span style="font-size:14px;color:rgba(12,24,32,0.35);">←</span>
+          <div style="width:28px;height:28px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:9px;color:#fff;flex-shrink:0;">GH</div>
+          <div style="flex:1;">
+            <div style="font-size:9.5px;font-weight:600;color:#0C1820;font-family:'Syne',sans-serif;">Ghana Origin Ltd.</div>
+            <div style="font-size:7px;color:#1A7A5E;font-family:'DM Mono',monospace;">● Active</div>
+          </div>
+        </div>
+        <!-- Dark deal snapshot (40%) -->
+        <div style="background:#0C1820;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.06);display:grid;grid-template-columns:repeat(4,1fr);gap:5px;flex-shrink:0;">
+          ${[['4,000 MT','Vol'],['$3,200/MT','Ask'],['FOB','Term'],['30 Nov','Close']].map(([v,l])=>`<div><div style="font-family:'DM Mono',monospace;font-size:8.5px;color:#E8B86D;">${v}</div><div style="font-size:5.5px;color:rgba(244,241,236,0.3);text-transform:uppercase;">${l}</div></div>`).join('')}
+        </div>
+        <!-- Light chat body (60%) -->
+        <div style="flex:1;padding:12px;display:flex;flex-direction:column;gap:9px;background:#F4F1EC;overflow:hidden;">
+          <div style="display:flex;gap:8px;align-items:flex-end;">
+            <div style="width:22px;height:22px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:7px;color:#fff;">GH</div>
+            <div style="max-width:78%;background:#fff;border:1px solid rgba(0,0,0,0.07);border-radius:10px 10px 10px 2px;padding:8px 11px;box-shadow:0 1px 4px rgba(0,0,0,0.04);">
+              <div style="font-size:8px;color:#0C1820;line-height:1.65;">Grade 1 certified. 4,000 MT at $3,200/MT — open to forward contracts for Q1 2025.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-end;justify-content:flex-end;">
+            <div style="max-width:78%;background:#215C6B;border-radius:10px 10px 2px 10px;padding:8px 11px;">
+              <div style="font-size:8px;color:#F4F1EC;line-height:1.65;">Interested in Q1 forward. Can move at $3,100/MT for 2,500 MT.</div>
+            </div>
+          </div>
+          <!-- Dark counter offer card (40% element) -->
+          <div style="background:#0C1820;border:1px solid rgba(232,184,109,0.2);border-radius:8px;padding:10px;">
+            <div style="font-size:7px;color:rgba(232,184,109,0.6);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:5px;font-family:'DM Mono',monospace;">Counter Offer</div>
+            <div style="font-family:'DM Mono',monospace;font-size:11px;color:#E8B86D;margin-bottom:7px;">$3,100/MT × 2,500 MT = $7.75M</div>
+            <div style="display:flex;gap:5px;">
+              <div style="flex:1;background:#E8B86D;color:#0C1820;font-size:7px;letter-spacing:0.1em;padding:5px;border-radius:3px;font-weight:700;text-align:center;font-family:'DM Mono',monospace;">ACCEPT</div>
+              <div style="flex:1;background:rgba(33,92,107,0.3);border:1px solid rgba(33,92,107,0.5);color:#2E7A8C;font-size:7px;padding:5px;border-radius:3px;text-align:center;font-family:'DM Mono',monospace;">COUNTER</div>
+            </div>
+          </div>
+        </div>
+        <!-- Light input -->
+        <div style="padding:10px 12px;border-top:1px solid rgba(0,0,0,0.06);display:flex;gap:7px;align-items:center;background:#fff;flex-shrink:0;">
+          <div style="flex:1;background:#F4F1EC;border:1px solid rgba(0,0,0,0.07);border-radius:6px;padding:7px 10px;font-size:8px;color:rgba(12,24,32,0.3);font-family:'DM Mono',monospace;">Reply in deal room…</div>
+          <div style="width:28px;height:28px;background:#0C1820;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#E8B86D;flex-shrink:0;">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /#app-hybrid -->
+
+
+<!-- ═══════════════════════════════════════════════════
+  ⑦  STANDARD MEMBERSHIP — Profile + eCommerce + Chat
+     The baseline experience for all registered users
+     Pacific Teal structure · Lotus Gold CTAs (scarce)
+     Meridian Green ESG signal
+════════════════════════════════════════════════════ -->
+<div class="theme-section" id="standard" style="background:rgba(12,24,32,0.3);">
+  <div class="section-label">
+    <div class="section-number" style="color:rgba(244,241,236,0.2)">07</div>
+    <div class="section-info">
+      <div class="section-title">Standard Member Experience</div>
+      <div class="section-tag">Full app — Profile · Marketplace · Deal Chat · Dark base · Gold used sparingly for hierarchy</div>
+    </div>
+    <div class="section-badge" style="color:rgba(244,241,236,0.45);border-color:rgba(255,255,255,0.12)">STANDARD</div>
+  </div>
+
+  <div class="screen-grid">
+
+    <!-- Std 7A: Feed / Dashboard -->
+    <div class="screen-card">
+      <div class="screen-tag">Standard — Home Feed</div>
+      <div style="min-height:420px;background:#0C1820;display:flex;flex-direction:column;">
+        <div style="background:#122130;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.06);flex-shrink:0;">
+          <div style="width:20px;height:20px;background:rgba(33,92,107,0.4);border:1px solid rgba(33,92,107,0.5);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:9px;color:rgba(244,241,236,0.6);">N</div>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:11px;color:rgba(244,241,236,0.7);letter-spacing:0.14em;flex:1;">NEXUS</span>
+          <div style="font-size:7px;color:rgba(244,241,236,0.3);border:1px solid rgba(255,255,255,0.06);padding:3px 8px;border-radius:3px;font-family:'DM Mono',monospace;">FREE PLAN</div>
+          <div style="background:#E8B86D;color:#0C1820;font-size:7px;letter-spacing:0.1em;padding:3px 8px;border-radius:3px;font-weight:700;font-family:'DM Mono',monospace;">UPGRADE</div>
+        </div>
+        <div style="display:flex;flex:1;overflow:hidden;">
+          <div style="width:44px;background:#0A1520;border-right:1px solid rgba(255,255,255,0.04);display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:10px;flex-shrink:0;">
+            ${[['◈',true],['⊞',false],['✉',false],['⋯',false]].map(([i,a])=>`<div style="width:28px;height:28px;background:${a?'rgba(255,255,255,0.06)':'transparent'};border:1px solid ${a?'rgba(255,255,255,0.1)':'rgba(255,255,255,0.03)'};border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;color:${a?'rgba(244,241,236,0.7)':'rgba(255,255,255,0.15)'};">${i}</div>`).join('')}
+          </div>
+          <div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:7px;overflow:hidden;">
+            <div style="font-size:7px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(244,241,236,0.3);font-family:'DM Mono',monospace;">TRADE FEED</div>
+            <!-- Feed items -->
+            ${[
+              ['Ghana Origin Ltd. posted a new listing','Organic Cocoa Beans — 4,000 MT available','#52C9A0','GH'],
+              ['Sona Foods India updated pricing','Basmati Rice Q4 — New FOB rates available','rgba(244,241,236,0.5)','IN'],
+              ['NileTex Export sent you a connection','Egyptian Cotton supplier wants to connect','#2E7A8C','EG'],
+            ].map(([headline,sub,c,f])=>`
+            <div style="background:rgba(18,33,48,0.6);border:1px solid rgba(255,255,255,0.05);border-radius:7px;padding:9px;display:flex;gap:7px;">
+              <div style="width:28px;height:28px;background:rgba(33,92,107,0.2);border:1px solid rgba(33,92,107,0.25);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;color:rgba(244,241,236,0.6);font-family:'Bebas Neue',sans-serif;flex-shrink:0;">${f}</div>
+              <div style="flex:1;">
+                <div style="font-size:8px;color:rgba(244,241,236,0.7);line-height:1.4;">${headline}</div>
+                <div style="font-size:7px;color:rgba(244,241,236,0.35);font-family:'DM Mono',monospace;margin-top:2px;">${sub}</div>
+                <div style="margin-top:5px;display:flex;gap:6px;">
+                  <div style="font-size:7px;color:${c};font-family:'DM Mono',monospace;cursor:pointer;">VIEW LISTING →</div>
+                </div>
+              </div>
+            </div>`).join('')}
+            <!-- Upgrade nudge (standard only) -->
+            <div style="background:rgba(232,184,109,0.05);border:1px solid rgba(232,184,109,0.15);border-radius:7px;padding:10px;text-align:center;">
+              <div style="font-size:8px;color:rgba(232,184,109,0.7);margin-bottom:4px;font-family:'DM Mono',monospace;">✦ Unlock Private Deal Rooms</div>
+              <div style="font-size:7px;color:rgba(244,241,236,0.3);margin-bottom:7px;">VIP members close deals in private — get Platinum access.</div>
+              <div style="background:#E8B86D;color:#0C1820;font-size:7px;letter-spacing:0.1em;padding:5px 12px;border-radius:3px;font-weight:700;font-family:'DM Mono',monospace;display:inline-block;">UPGRADE TO PLATINUM</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#0A1520;border-top:1px solid rgba(255,255,255,0.04);padding:7px;display:flex;justify-content:space-around;flex-shrink:0;">
+          ${[['◈','Home'],['⊞','Market'],['✉','Chat'],['👤','Me']].map(([i,l],idx)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="font-size:12px;color:${idx===0?'rgba(244,241,236,0.7)':'rgba(255,255,255,0.15)'};">${i}</div><div style="font-size:5px;color:${idx===0?'rgba(244,241,236,0.5)':'rgba(255,255,255,0.12)'};letter-spacing:0.08em;font-family:'DM Mono',monospace;">${l}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- Std 7B: Marketplace Standard -->
+    <div class="screen-card">
+      <div class="screen-tag">Standard — Marketplace</div>
+      <div style="min-height:420px;background:#0C1820;display:flex;flex-direction:column;">
+        <div style="background:#122130;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.06);flex-shrink:0;">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:11px;color:rgba(244,241,236,0.7);letter-spacing:0.14em;flex:1;">MARKETPLACE</span>
+          <span style="font-size:7px;color:rgba(244,241,236,0.3);font-family:'DM Mono',monospace;">PUBLIC LISTINGS</span>
+        </div>
+        <div style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);flex-shrink:0;">
+          <div style="background:rgba(18,33,48,0.8);border:1px solid rgba(255,255,255,0.07);border-radius:5px;padding:6px 10px;font-size:7.5px;color:rgba(244,241,236,0.25);font-family:'DM Mono',monospace;margin-bottom:6px;">Search public listings…</div>
+          <div style="display:flex;gap:4px;">
+            ${['All','Agriculture','Textiles','Metals'].map((f,i)=>`<div style="font-size:6.5px;padding:3px 7px;border-radius:8px;font-family:'DM Mono',monospace;background:${i===0?'rgba(255,255,255,0.07)':'transparent'};border:1px solid ${i===0?'rgba(255,255,255,0.12)':'rgba(255,255,255,0.04)'};color:${i===0?'rgba(244,241,236,0.7)':'rgba(244,241,236,0.25)'};">${f}</div>`).join('')}
+          </div>
+        </div>
+        <div style="flex:1;padding:8px;display:flex;flex-direction:column;gap:6px;overflow:hidden;">
+          ${[
+            ['Organic Cocoa Beans','Ghana Origin Ltd.','GH','4,000 MT','$3,200/MT','#52C9A0'],
+            ['Premium Basmati Rice','Sona Foods India','IN','12,000 MT','$680/MT','rgba(244,241,236,0.5)'],
+            ['Egyptian Cotton Yarn','NileTex Export','EG','200 T','$4.2/kg','#2E7A8C'],
+          ].map(([n,co,flag,qty,price,c])=>`
+          <div style="background:rgba(18,33,48,0.5);border:1px solid rgba(255,255,255,0.05);border-radius:7px;padding:9px;display:flex;gap:7px;">
+            <div style="width:30px;height:30px;background:rgba(33,92,107,0.15);border:1px solid rgba(33,92,107,0.2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:10px;color:rgba(244,241,236,0.5);flex-shrink:0;">${flag}</div>
+            <div style="flex:1;">
+              <div style="font-size:8.5px;color:rgba(244,241,236,0.75);">${n}</div>
+              <div style="font-size:7px;color:rgba(244,241,236,0.3);font-family:'DM Mono',monospace;">${co}</div>
+              <div style="display:flex;gap:7px;margin-top:4px;align-items:center;">
+                <span style="font-family:'DM Mono',monospace;font-size:9px;color:rgba(244,241,236,0.6);">${price}</span>
+                <span style="font-size:6.5px;color:rgba(244,241,236,0.25);">${qty}</span>
+                <div style="margin-left:auto;border:1px solid rgba(232,184,109,0.25);color:#E8B86D;font-size:6px;letter-spacing:0.08em;padding:3px 7px;border-radius:3px;font-family:'DM Mono',monospace;">RFQ</div>
+              </div>
+            </div>
+          </div>`).join('')}
+          <!-- Locked VIP listing -->
+          <div style="background:rgba(18,33,48,0.3);border:1px solid rgba(232,184,109,0.1);border-radius:7px;padding:9px;display:flex;gap:7px;opacity:0.7;position:relative;overflow:hidden;">
+            <div style="position:absolute;inset:0;background:rgba(12,24,32,0.5);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px);">
+              <div style="text-align:center;">
+                <div style="font-size:9px;color:rgba(232,184,109,0.7);margin-bottom:3px;">🔒</div>
+                <div style="font-size:7px;color:rgba(232,184,109,0.6);font-family:'DM Mono',monospace;letter-spacing:0.1em;">PLATINUM ONLY</div>
+              </div>
+            </div>
+            <div style="width:30px;height:30px;background:rgba(232,184,109,0.08);border-radius:6px;flex-shrink:0;"></div>
+            <div style="flex:1;"><div style="font-size:8.5px;color:rgba(244,241,236,0.3);">Private Deal Room Listing</div><div style="font-size:7px;color:rgba(244,241,236,0.15);">VIP exclusive · High-value contract</div></div>
+          </div>
+        </div>
+        <div style="background:#0A1520;border-top:1px solid rgba(255,255,255,0.04);padding:7px;display:flex;justify-content:space-around;flex-shrink:0;">
+          ${[['◈','Home'],['⊞','Market'],['✉','Chat'],['👤','Me']].map(([i,l],idx)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="font-size:12px;color:${idx===1?'rgba(244,241,236,0.7)':'rgba(255,255,255,0.15)'};">${i}</div><div style="font-size:5px;color:${idx===1?'rgba(244,241,236,0.5)':'rgba(255,255,255,0.12)'};letter-spacing:0.08em;font-family:'DM Mono',monospace;">${l}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- Std 7C: Chat Standard -->
+    <div class="screen-card">
+      <div class="screen-tag">Standard — Deal Chat</div>
+      <div style="min-height:420px;background:#0C1820;display:flex;flex-direction:column;">
+        <div style="background:#122130;padding:10px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,0.06);flex-shrink:0;">
+          <span style="font-size:14px;color:rgba(255,255,255,0.3);">←</span>
+          <div style="width:26px;height:26px;background:rgba(33,92,107,0.25);border:1px solid rgba(33,92,107,0.3);border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:8px;color:rgba(244,241,236,0.6);flex-shrink:0;">GH</div>
+          <div style="flex:1;">
+            <div style="font-size:9px;color:rgba(244,241,236,0.7);">Ghana Origin Ltd.</div>
+            <div style="font-size:7px;color:rgba(82,201,160,0.5);font-family:'DM Mono',monospace;">● Active</div>
+          </div>
+          <div style="font-size:7px;color:rgba(244,241,236,0.25);font-family:'DM Mono',monospace;border:1px solid rgba(255,255,255,0.05);padding:3px 7px;border-radius:3px;">STANDARD CHAT</div>
+        </div>
+        <div style="flex:1;padding:12px;display:flex;flex-direction:column;gap:9px;overflow:hidden;">
+          <div style="display:flex;gap:7px;align-items:flex-end;">
+            <div style="width:22px;height:22px;background:rgba(33,92,107,0.2);border:1px solid rgba(33,92,107,0.25);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:7px;color:rgba(244,241,236,0.5);">GH</div>
+            <div style="max-width:78%;background:rgba(26,48,69,0.7);border:1px solid rgba(255,255,255,0.06);border-radius:10px 10px 10px 2px;padding:8px 11px;">
+              <div style="font-size:8.5px;color:rgba(244,241,236,0.75);line-height:1.65;">Interested in your Cocoa listing. Can you share the grade certificates?</div>
+              <div style="font-size:6px;color:rgba(244,241,236,0.2);margin-top:3px;font-family:'DM Mono',monospace;">Amara Resources · 2:34 PM</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:7px;align-items:flex-end;justify-content:flex-end;">
+            <div style="max-width:78%;background:rgba(33,92,107,0.35);border:1px solid rgba(33,92,107,0.4);border-radius:10px 10px 2px 10px;padding:8px 11px;">
+              <div style="font-size:8.5px;color:rgba(244,241,236,0.75);line-height:1.65;">Sure — sharing Ghana Cocoa Board Grade 1 cert. Our asking price is $3,200/MT FOB Tema.</div>
+              <div style="font-size:6px;color:rgba(244,241,236,0.2);margin-top:3px;text-align:right;font-family:'DM Mono',monospace;">Ghana Origin · 2:36 PM</div>
+            </div>
+          </div>
+          <!-- Standard offer (basic) -->
+          <div style="background:rgba(18,33,48,0.7);border:1px solid rgba(255,255,255,0.07);border-radius:7px;padding:9px;">
+            <div style="font-size:7px;color:rgba(232,184,109,0.5);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:5px;font-family:'DM Mono',monospace;">Trade Offer</div>
+            <div style="font-size:11px;color:rgba(244,241,236,0.7);font-family:'DM Mono',monospace;margin-bottom:6px;">$3,100/MT × 2,500 MT</div>
+            <div style="display:flex;gap:5px;">
+              <div style="flex:1;background:#E8B86D;color:#0C1820;font-size:7px;padding:5px;border-radius:3px;font-weight:700;text-align:center;font-family:'DM Mono',monospace;">ACCEPT</div>
+              <div style="flex:1;border:1px solid rgba(255,255,255,0.1);color:rgba(244,241,236,0.45);font-size:7px;padding:5px;border-radius:3px;text-align:center;font-family:'DM Mono',monospace;">COUNTER</div>
+            </div>
+          </div>
+          <!-- VIP upsell -->
+          <div style="background:rgba(232,184,109,0.04);border:1px dashed rgba(232,184,109,0.2);border-radius:7px;padding:9px;text-align:center;">
+            <div style="font-size:7.5px;color:rgba(232,184,109,0.6);margin-bottom:3px;font-family:'DM Mono',monospace;">✦ Private Deal Rooms available with Platinum</div>
+            <div style="font-size:7px;color:rgba(244,241,236,0.25);">Secure dedicated channels, concierge support, NDAs</div>
+          </div>
+        </div>
+        <div style="padding:9px 12px;border-top:1px solid rgba(255,255,255,0.05);display:flex;gap:6px;align-items:center;background:#0A1520;flex-shrink:0;">
+          <div style="flex:1;background:rgba(18,33,48,0.7);border:1px solid rgba(255,255,255,0.06);border-radius:5px;padding:6px 10px;font-size:7.5px;color:rgba(244,241,236,0.2);font-family:'DM Mono',monospace;">Write a message…</div>
+          <div style="width:26px;height:26px;background:rgba(33,92,107,0.25);border:1px solid rgba(33,92,107,0.35);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:rgba(244,241,236,0.4);flex-shrink:0;">→</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /#standard -->
+
+
+<!-- ═══════════════════════════════════════════════════
+  ⑧  VIP PLATINUM MEMBERSHIP
+     An entirely different world — architecturally distinct
+     Gold is the PRIMARY surface tone (not an accent)
+     Obsidian becomes a luxury foil, not the background
+     Private Deal Rooms · Trade Concierge · Members Lounge
+     Cormorant Garamond serif creates editorial luxury
+════════════════════════════════════════════════════ -->
+<div class="theme-section" id="vip" style="background:linear-gradient(180deg,rgba(8,13,18,0.95) 0%,rgba(26,15,6,0.6) 100%);">
+  <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#E8B86D 0%,#C89A4E 40%,#E8B86D 70%,#52C9A0 100%);"></div>
+  <div class="section-label">
+    <div class="section-number" style="color:rgba(232,184,109,0.15)">08</div>
+    <div class="section-info">
+      <div class="section-title" style="font-family:'Cormorant Garamond',serif;font-style:italic;color:#E8B86D;">VIP Platinum Membership</div>
+      <div class="section-tag" style="color:rgba(232,184,109,0.5);">Gold is the world · Members Lounge · Private Deal Rooms · Trade Concierge · Closed Platinum Network</div>
+    </div>
+    <div class="section-badge" style="color:#E8B86D;border-color:rgba(232,184,109,0.5);background:rgba(232,184,109,0.08);letter-spacing:0.2em;">✦ PLATINUM</div>
+  </div>
+
+  <div class="screen-grid">
+
+    <!-- VIP 8A: Members Lounge -->
+    <div class="screen-card" style="border-color:rgba(232,184,109,0.15);">
+      <div class="screen-tag" style="background:rgba(8,13,18,0.8);color:rgba(232,184,109,0.6);">VIP — Members Lounge</div>
+      <div style="min-height:440px;background:#080D12;display:flex;flex-direction:column;">
+        <!-- Gold VIP top bar -->
+        <div style="background:linear-gradient(135deg,#0D1218 0%,#1A0F06 100%);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(232,184,109,0.12);flex-shrink:0;">
+          <div style="display:flex;align-items:center;gap:7px;">
+            <div style="width:22px;height:22px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#080D12;">✦</div>
+            <div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:11px;color:#E8B86D;letter-spacing:0.18em;">NEXUS</div>
+              <div style="font-size:5.5px;color:rgba(232,184,109,0.4);letter-spacing:0.2em;text-transform:uppercase;font-family:'DM Mono',monospace;">Platinum</div>
+            </div>
+          </div>
+          <div style="flex:1;"></div>
+          <div style="font-size:6.5px;color:rgba(232,184,109,0.5);font-family:'DM Mono',monospace;letter-spacing:0.12em;border:1px solid rgba(232,184,109,0.2);padding:3px 8px;border-radius:2px;">CONCIERGE</div>
+          <div style="width:28px;height:28px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#080D12;font-family:'Bebas Neue',sans-serif;">A</div>
+        </div>
+        <!-- Gold accent sidebar -->
+        <div style="display:flex;flex:1;overflow:hidden;">
+          <div style="width:48px;background:rgba(8,13,18,0.9);border-right:1px solid rgba(232,184,109,0.08);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:12px;flex-shrink:0;">
+            ${[['◉','Lounge',true],['⋄','Deals',false],['✦','Intel',false],['☍','Network',false]].map(([i,l,a])=>`
+            <div title="${l}" style="width:32px;height:32px;background:${a?'rgba(232,184,109,0.1)':'transparent'};border:1px solid ${a?'rgba(232,184,109,0.25)':'rgba(232,184,109,0.05)'};border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;color:${a?'#E8B86D':'rgba(232,184,109,0.2)'};">${i}</div>`).join('')}
+          </div>
+          <!-- Lounge content -->
+          <div style="flex:1;padding:12px;display:flex;flex-direction:column;gap:9px;overflow:hidden;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:#E8B86D;">Members Lounge</div>
+                <div style="font-size:7px;color:rgba(232,184,109,0.35);font-family:'DM Mono',monospace;letter-spacing:0.14em;">PLATINUM NETWORK · 847 MEMBERS</div>
+              </div>
+            </div>
+            <!-- Intel card -->
+            <div style="background:linear-gradient(135deg,rgba(232,184,109,0.08),rgba(232,184,109,0.04));border:1px solid rgba(232,184,109,0.2);border-radius:8px;padding:10px;">
+              <div style="font-size:7px;color:rgba(232,184,109,0.6);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:6px;font-family:'DM Mono',monospace;">✦ PROPRIETARY INTEL · LIVE</div>
+              <div style="font-family:'DM Mono',monospace;font-size:9px;color:#E8B86D;margin-bottom:3px;">West Africa Cocoa Index: $3,240 ↑ 1.2%</div>
+              <div style="font-size:7.5px;color:rgba(232,184,109,0.55);">Supply pressure from Ivory Coast weather event — renegotiate open contracts before Friday settlement.</div>
+            </div>
+            <!-- Platinum feed -->
+            ${[
+              ['✦','Ghana Origin Ltd. opened a Private Deal Room','Cocoa Beans Q1 Forward — 8,000 MT · by invitation only','rgba(232,184,109,0.8)'],
+              ['⋄','Concierge Alert: Your cocoa contract has been reviewed','Legal team flagged one clause — see annotations','rgba(82,201,160,0.7)'],
+              ['◉','New Platinum member: Meridian Commodities PLC','Rotterdam-based, €120M annual trade volume','rgba(232,184,109,0.5)'],
+            ].map(([icon,headline,sub,c])=>`
+            <div style="background:rgba(18,13,8,0.8);border:1px solid rgba(232,184,109,0.08);border-left:2px solid ${c};border-radius:0 7px 7px 0;padding:9px 10px;display:flex;gap:8px;">
+              <div style="font-size:10px;color:${c};flex-shrink:0;width:14px;text-align:center;">${icon}</div>
+              <div style="flex:1;">
+                <div style="font-size:8.5px;color:rgba(232,184,109,0.85);line-height:1.4;">${headline}</div>
+                <div style="font-size:7px;color:rgba(232,184,109,0.35);font-family:'DM Mono',monospace;margin-top:2px;">${sub}</div>
+              </div>
+            </div>`).join('')}
+          </div>
+        </div>
+        <!-- Gold bottom nav -->
+        <div style="background:rgba(8,13,18,0.95);border-top:1px solid rgba(232,184,109,0.08);padding:8px;display:flex;justify-content:space-around;flex-shrink:0;">
+          ${[['◉','Lounge'],['⋄','Deals'],['✦','Intel'],['☍','Network']].map(([i,l],idx)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="font-size:12px;color:${idx===0?'#E8B86D':'rgba(232,184,109,0.2)'};">${i}</div><div style="font-size:5px;color:${idx===0?'rgba(232,184,109,0.6)':'rgba(232,184,109,0.15)'};letter-spacing:0.1em;font-family:'DM Mono',monospace;">${l}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- VIP 8B: Private Deal Rooms -->
+    <div class="screen-card" style="border-color:rgba(232,184,109,0.15);">
+      <div class="screen-tag" style="background:rgba(8,13,18,0.8);color:rgba(232,184,109,0.6);">VIP — Private Deal Rooms</div>
+      <div style="min-height:440px;background:#080D12;display:flex;flex-direction:column;">
+        <div style="background:linear-gradient(135deg,#0D1218,#1A0F06);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(232,184,109,0.12);flex-shrink:0;">
+          <span style="font-size:14px;color:rgba(232,184,109,0.4);">←</span>
+          <div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:11px;color:#E8B86D;letter-spacing:0.16em;">PRIVATE DEAL ROOMS</div>
+            <div style="font-size:6px;color:rgba(232,184,109,0.35);letter-spacing:0.2em;font-family:'DM Mono',monospace;">✦ PLATINUM EXCLUSIVE</div>
+          </div>
+          <div style="margin-left:auto;background:rgba(232,184,109,0.1);border:1px solid rgba(232,184,109,0.25);color:#E8B86D;font-size:7px;letter-spacing:0.1em;padding:3px 9px;border-radius:3px;font-family:'DM Mono',monospace;">+ NEW ROOM</div>
+        </div>
+        <!-- Active rooms -->
+        <div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:7px;overflow:hidden;">
+          ${[
+            ['⋄','Cocoa Q1 2025 Forward','Ghana Origin Ltd. × Amara Resources','$12.8M · Negotiating','rgba(232,184,109,0.85)','rgba(232,184,109,0.12)','rgba(232,184,109,0.15)'],
+            ['✦','Premium Rice Contract','Sona Foods India × Global Grain Ltd.','$4.2M · Due Diligence','rgba(82,201,160,0.8)','rgba(82,201,160,0.08)','rgba(82,201,160,0.12)'],
+            ['◉','Egyptian Cotton YTD','NileTex Export × Meridian Textiles','$8.1M · Closed ✓','rgba(232,184,109,0.4)','rgba(232,184,109,0.05)','rgba(232,184,109,0.08)'],
+          ].map(([icon,title,parties,status,c,bg,border])=>`
+          <div style="background:${bg};border:1px solid ${border};border-radius:8px;padding:11px;display:flex;gap:9px;cursor:pointer;">
+            <div style="width:32px;height:32px;background:${c}15;border:1px solid ${c}30;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;color:${c};flex-shrink:0;">${icon}</div>
+            <div style="flex:1;">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:600;color:#E8B86D;">${title}</div>
+              <div style="font-size:7px;color:rgba(232,184,109,0.45);font-family:'DM Mono',monospace;margin-top:2px;">${parties}</div>
+              <div style="font-size:7px;color:${c};font-family:'DM Mono',monospace;margin-top:4px;">${status}</div>
+            </div>
+            <div style="display:flex;align-items:center;font-size:11px;color:rgba(232,184,109,0.3);">›</div>
+          </div>`).join('')}
+          <!-- Concierge block -->
+          <div style="background:rgba(232,184,109,0.06);border:1px solid rgba(232,184,109,0.18);border-radius:8px;padding:11px;display:flex;gap:9px;">
+            <div style="width:32px;height:32px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#080D12;flex-shrink:0;">✦</div>
+            <div style="flex:1;">
+              <div style="font-size:7px;color:rgba(232,184,109,0.55);letter-spacing:0.15em;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:4px;">TRADE CONCIERGE · ONLINE</div>
+              <div style="font-size:8.5px;color:rgba(232,184,109,0.8);line-height:1.6;">Your legal team reviewed the cocoa contract — 1 clause flagged. Certificate processing takes 2h priority.</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:rgba(8,13,18,0.95);border-top:1px solid rgba(232,184,109,0.08);padding:8px;display:flex;justify-content:space-around;flex-shrink:0;">
+          ${[['◉','Lounge'],['⋄','Deals'],['✦','Intel'],['☍','Network']].map(([i,l],idx)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="font-size:12px;color:${idx===1?'#E8B86D':'rgba(232,184,109,0.2)'};">${i}</div><div style="font-size:5px;color:${idx===1?'rgba(232,184,109,0.6)':'rgba(232,184,109,0.15)'};letter-spacing:0.1em;font-family:'DM Mono',monospace;">${l}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- VIP 8C: VIP Chat (Private Deal Room Chat) -->
+    <div class="screen-card" style="border-color:rgba(232,184,109,0.15);">
+      <div class="screen-tag" style="background:rgba(8,13,18,0.8);color:rgba(232,184,109,0.6);">VIP — Private Deal Room Chat</div>
+      <div style="min-height:440px;background:#080D12;display:flex;flex-direction:column;">
+        <div style="background:linear-gradient(135deg,#0D1218,#1A0F06);padding:10px 14px;display:flex;align-items:center;gap:9px;border-bottom:1px solid rgba(232,184,109,0.12);flex-shrink:0;">
+          <span style="font-size:14px;color:rgba(232,184,109,0.4);">←</span>
+          <div style="width:28px;height:28px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:9px;color:#080D12;flex-shrink:0;">GH</div>
+          <div style="flex:1;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:11px;color:#E8B86D;font-style:italic;">Ghana Origin Ltd.</div>
+            <div style="font-size:7px;color:rgba(82,201,160,0.6);font-family:'DM Mono',monospace;">● Active · ✦ Private Deal Room #4821</div>
+          </div>
+          <div style="background:rgba(232,184,109,0.1);border:1px solid rgba(232,184,109,0.25);color:#E8B86D;font-size:6px;letter-spacing:0.12em;padding:3px 7px;border-radius:2px;font-family:'DM Mono',monospace;">NDA ACTIVE</div>
+        </div>
+        <!-- Gold deal snapshot -->
+        <div style="padding:9px 14px;background:rgba(232,184,109,0.05);border-bottom:1px solid rgba(232,184,109,0.1);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0;">
+          ${[['4,000 MT','Volume'],['$3,200/MT','Asking'],['FOB Tema','Incoterm'],['30 Nov','Closing']].map(([v,l])=>`<div><div style="font-family:'DM Mono',monospace;font-size:9px;color:#C89A4E;">${v}</div><div style="font-size:6px;color:rgba(200,154,78,0.4);letter-spacing:0.08em;text-transform:uppercase;">${l}</div></div>`).join('')}
+        </div>
+        <!-- VIP chat messages -->
+        <div style="flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden;">
+          <!-- Gold member message -->
+          <div style="display:flex;gap:8px;align-items:flex-end;">
+            <div style="width:24px;height:24px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:7px;color:#080D12;">GH</div>
+            <div style="max-width:78%;background:rgba(26,15,6,0.9);border:1px solid rgba(232,184,109,0.15);border-radius:10px 10px 10px 2px;padding:9px 12px;">
+              <div style="font-size:8.5px;color:rgba(232,184,109,0.85);line-height:1.65;">This season's yield is exceptional — Grade 1 certified by Ghana Cocoa Board. We're offering 4,000 MT at $3,200/MT. Open to forward contracts for Q1 2025.</div>
+              <div style="font-size:6px;color:rgba(200,154,78,0.35);margin-top:4px;font-family:'DM Mono',monospace;">Ghana Origin Ltd. · ✦ Platinum</div>
+            </div>
+          </div>
+          <!-- My message -->
+          <div style="display:flex;gap:8px;align-items:flex-end;justify-content:flex-end;">
+            <div style="max-width:78%;background:linear-gradient(135deg,rgba(12,24,32,0.9),rgba(33,92,107,0.4));border:1px solid rgba(33,92,107,0.3);border-radius:10px 10px 2px 10px;padding:9px 12px;">
+              <div style="font-size:8.5px;color:rgba(232,184,109,0.8);line-height:1.65;">Interested in the Q1 forward. Can you share the Ghana Cocoa Board cert? We can move at $3,100/MT for 2,500 MT.</div>
+              <div style="font-size:6px;color:rgba(232,184,109,0.3);margin-top:4px;text-align:right;font-family:'DM Mono',monospace;">Amara Resources · ✦ Platinum</div>
+            </div>
+          </div>
+          <!-- Gold structured offer -->
+          <div style="background:rgba(26,15,6,0.9);border:1px solid rgba(232,184,109,0.25);border-radius:8px;padding:11px;">
+            <div style="font-size:7px;color:rgba(200,154,78,0.6);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:7px;font-family:'DM Mono',monospace;">✦ Structured Offer — Private Room</div>
+            <div style="font-family:'DM Mono',monospace;font-size:13px;color:#C89A4E;margin-bottom:3px;">$3,100/MT × 2,500 MT</div>
+            <div style="font-size:7.5px;color:rgba(200,154,78,0.45);margin-bottom:9px;font-family:'DM Mono',monospace;">Total: $7,750,000 incl. Q1 Forward Contract</div>
+            <div style="display:flex;gap:6px;">
+              <div style="flex:1;background:linear-gradient(135deg,#E8B86D,#C89A4E);color:#080D12;font-size:7px;letter-spacing:0.12em;padding:7px;border-radius:3px;font-weight:700;text-align:center;font-family:'DM Mono',monospace;">ACCEPT</div>
+              <div style="flex:1;background:rgba(200,154,78,0.08);border:1px solid rgba(200,154,78,0.25);color:#C89A4E;font-size:7px;padding:7px;border-radius:3px;text-align:center;font-family:'DM Mono',monospace;">COUNTER</div>
+              <div style="flex:1;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);color:rgba(232,184,109,0.25);font-size:7px;padding:7px;border-radius:3px;text-align:center;font-family:'DM Mono',monospace;">DECLINE</div>
+            </div>
+          </div>
+          <!-- Concierge message -->
+          <div style="display:flex;gap:8px;align-items:flex-end;">
+            <div style="width:24px;height:24px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#080D12;">✦</div>
+            <div style="max-width:82%;background:rgba(26,15,6,0.7);border:1px solid rgba(232,184,109,0.12);border-left:2px solid #C89A4E;border-radius:0 8px 8px 0;padding:8px 12px;">
+              <div style="font-size:7px;color:rgba(200,154,78,0.6);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:4px;font-family:'DM Mono',monospace;">TRADE CONCIERGE</div>
+              <div style="font-size:8px;color:rgba(232,184,109,0.65);line-height:1.65;">Certificate priority-flagged — ready in 2 hours. Our commodity legal team is on standby to structure the forward contract.</div>
+            </div>
+          </div>
+        </div>
+        <!-- Gold input bar -->
+        <div style="padding:10px 12px;border-top:1px solid rgba(232,184,109,0.1);display:flex;gap:7px;align-items:center;background:rgba(8,13,18,0.95);flex-shrink:0;">
+          <div style="flex:1;background:rgba(26,15,6,0.6);border:1px solid rgba(232,184,109,0.15);border-radius:6px;padding:7px 10px;font-size:8px;color:rgba(200,154,78,0.3);font-family:'DM Mono',monospace;font-style:italic;">Reply in private deal room…</div>
+          <div style="width:28px;height:28px;background:rgba(200,154,78,0.08);border:1px solid rgba(200,154,78,0.25);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">📎</div>
+          <div style="width:28px;height:28px;background:linear-gradient(135deg,#E8B86D,#C89A4E);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#080D12;font-weight:700;flex-shrink:0;">→</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /#vip -->
+
+
+<!-- ═══════════════════════════════════════════════════
+  DEEP ANALYSIS
+════════════════════════════════════════════════════ -->
+<div class="analysis-section">
+  <div class="header-eyebrow">Design Rationale · Strategic Analysis · Every Decision Examined</div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3vw,28px);color:#fff;font-style:italic;margin-bottom:4px;">
+    Why every decision <span style="color:#E8B86D;font-style:normal;font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,4vw,34px);letter-spacing:0.04em;">WORKS.</span>
+  </div>
+
+  <div class="analysis-grid">
+    <div class="analysis-card">
+      <h4>Palette Fusion — Why These Two</h4>
+      <p>Obsidian Pacific and Emerald Meridian are <strong>complementary without being competitive</strong>. Both share the same temperature register — cool, institutional, trust-signalling — but their hue axes are distinct: Pacific Teal reads as maritime authority and Asian institutional competence; Meridian Green reads as ESG leadership and biological purity. On a B2B trade platform serving agricultural commodity exporters, <strong>this is not a stylistic choice — it is a commercial positioning strategy</strong>. ESG certification is increasingly a procurement criterion; these palettes make ESG visible without resorting to greenwashing aesthetics.</p>
+    </div>
+    <div class="analysis-card">
+      <h4>Dark vs. Light — Two User Archetypes</h4>
+      <p>The dark theme targets <strong>operators and commodity traders</strong> — people who run logistics desks and sourcing teams across time zones. Dark reduces eye strain across long sessions and creates the same visual context as Bloomberg Terminal, which traders trust implicitly. The light theme targets <strong>procurement managers and corporate buyers</strong> — office professionals who associate document-like clarity with professionalism, and who make approvals over email, not dashboards. <strong>Same brand, two radically different professional contexts</strong>. The 60/40 hybrid serves field-facing professionals — salespeople and account managers — who transition between both environments.</p>
+    </div>
+    <div class="analysis-card">
+      <h4>The LinkedIn Architecture — Why Profiles First</h4>
+      <p>Buyers don't just buy from listings — they buy from <strong>companies they trust</strong>. By making the trade profile the primary identity object — with GMV, deal count, and trust score replacing LinkedIn endorsements with commercially meaningful signals — this platform shifts from a commodity marketplace to a <strong>professional network with commerce built in</strong>. Every profile view is a trust evaluation. The profile model creates a competitive moat: once a supplier has 312 deals and $48M GMV on their profile, they have no incentive to leave the platform.</p>
+    </div>
+    <div class="analysis-card">
+      <h4>The RFQ Thread as Structured Commerce</h4>
+      <p>Free-floating DMs create noise and lose commercial context. Every conversation on this platform is <strong>anchored to a listing</strong>. The deal snapshot bar — Volume, Asking Price, Incoterm, Closing Date — is permanently pinned above every chat. The structured counter-offer card (Accept / Counter / Decline) replaces casual negotiation with a <strong>decision workflow</strong>, creating a paper trail and reducing misunderstanding across language and time zone barriers. This is the most commercially important UX decision in the whole system: it turns a messaging product into a <strong>deal execution engine</strong>.</p>
+    </div>
+    <div class="analysis-card">
+      <h4>Gold Scarcity — The Semiotics of Trust</h4>
+      <p>In the Standard experience, <strong>Lotus Gold appears in only 3 places</strong>: the primary CTA button, the Verified badge, and the active nav item. This scarcity makes gold semantically mean something — it signals "this matters." In the VIP experience, gold is the <strong>dominant surface tone</strong>, creating a completely different psychological register — the member is living inside the precious material itself. This is not a colour decision — it is a <strong>value architecture decision</strong>. The contrast between scarcity (Standard) and saturation (VIP) is what makes the VIP upgrade feel transformative rather than cosmetic.</p>
+    </div>
+    <div class="analysis-card">
+      <h4>VIP — Not a Skin, a World</h4>
+      <p>The VIP experience is <strong>architecturally different at every level</strong>. The navigation icons change: ◉ ⋄ ✦ ☍ instead of ◈ ⊞ ✉ ⋯. The feed is the "Members Lounge" not the "Dashboard". Listings are "Private Deal Rooms" not "Listings". Help is the "Trade Concierge" not a chatbot. The input says "Reply in private deal room" not "Write a message." <strong>Every string of text reinforces the exclusive register.</strong> Platinum members pay for architectural differentiation, not just a colour change. The Cormorant Garamond serif — used only in VIP — signals editorial luxury and heritage, distinct from the utilitarian Space Grotesk of Standard.</p>
+    </div>
+    <div class="analysis-card">
+      <h4>Emerald Meridian as ESG Infrastructure</h4>
+      <p>Leaf Signal (#52C9A0) serves a <strong>specific semantic role</strong> across all themes: it exclusively colours ESG and sustainability badges. This single-purpose colour coding means Leaf Signal has high semantic density — when a buyer sees it, they know immediately what it signals without reading. As ESG compliance becomes a mandatory procurement criterion in EU markets (CBAM, CSRD), this colour becomes a <strong>regulatory signal not just a brand element</strong>. The Meridian palette's deeper greens (Forest Protocol, Meridian Green) anchor structural zones — sidebar, banners — while Leaf Signal fires only on verification badges and certifications.</p>
+    </div>
+    <div class="analysis-card">
+      <h4>Pacific Teal — Structural Authority</h4>
+      <p>Pacific Teal (#215C6B) does the heaviest structural lifting in the system. It colours the sidebar backgrounds, active navigation states, profile banners, and secondary action buttons — but it never competes with Gold. In APAC markets specifically, teal reads as <strong>institutional competence</strong>: the colour register of central banks, sovereign funds, and established trading houses. It grounds the warmth of Lotus Gold and prevents the palette from feeling decorative. In MENA markets, the teal-gold combination maps precisely onto the aesthetic of established trading conglomerates — this is not accidental.</p>
+    </div>
+    <div class="analysis-card">
+      <h4>60/40 Hybrid — Strategic Use Cases</h4>
+      <p>The 60% Light / 40% Dark hybrid is not a compromise — it is a <strong>distinct use case solution</strong>. It serves procurement managers who attend video calls in bright offices but need to quickly access commodity intelligence dashboards without the visual fatigue of a full dark theme. The structural rule is: <strong>chrome (nav, headers, sidebars) stays light; data (panels, analytics, deal rooms, chat metadata) goes dark</strong>. This creates visual hierarchy through contrast rather than colour — users instantly know which zones require attention vs. navigation. The transition from dark data panels to light listing cards in the marketplace hybrid is the most powerful moment: it feels editorial, like a financial newspaper.</p>
+    </div>
+  </div>
+
+  <!-- Standard vs VIP Comparison -->
+  <div style="margin-top:44px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:32px;display:grid;grid-template-columns:1fr 1px 1fr;gap:32px;">
+    <div>
+      <div style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(244,241,236,0.3);margin-bottom:18px;font-family:'DM Mono',monospace;">STANDARD EXPERIENCE</div>
+      ${[
+        ['◈','Dense information, efficient navigation'],
+        ['⊞','Public marketplace listings and RFQ threading'],
+        ['◎','Market intelligence (limited, delayed)'],
+        ['★','Lotus Gold = primary CTA only (scarcity)'],
+        ['✉','Open-network messaging (all users)'],
+        ['↗','Community-wide access · Upgrade nudges visible'],
+        ['→','Space Grotesk UI — utilitarian and legible'],
+      ].map(([i,t])=>`<div style="display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);"><span style="color:rgba(244,241,236,0.25);width:16px;flex-shrink:0;margin-top:1px;">${i}</span><span style="font-size:10px;color:rgba(244,241,236,0.5);line-height:1.5;">${t}</span></div>`).join('')}
+    </div>
+    <div style="background:linear-gradient(180deg,transparent,rgba(232,184,109,0.25),transparent);"></div>
+    <div>
+      <div style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(232,184,109,0.45);margin-bottom:18px;font-family:'DM Mono',monospace;">✦ VIP PLATINUM EXPERIENCE</div>
+      ${[
+        ['✦','Members Lounge — curated, high-signal feed'],
+        ['⋄','Private Deal Rooms — invitation and NDA required'],
+        ['◉','Proprietary commodity intelligence feeds · Live'],
+        ['◈','Gold is the PRIMARY surface tone (saturation)'],
+        ['☍','Closed Platinum network — 847 verified members'],
+        ['★','Trade Concierge — legal, certification, logistics'],
+        ['→','Cormorant Garamond — editorial luxury typography'],
+      ].map(([i,t])=>`<div style="display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(232,184,109,0.06);"><span style="color:#E8B86D;width:16px;flex-shrink:0;margin-top:1px;">${i}</span><span style="font-size:10px;color:rgba(244,241,236,0.65);line-height:1.5;">${t}</span></div>`).join('')}
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
